@@ -12,12 +12,19 @@ Serve `site/` with `python3 -m http.server 3000 --directory site` or `npm start`
 
 Open `/games/tension/`. Tap anywhere, click or press **Space** to switch anchors. Lock the moving particle just as it swings above the other one to climb. Tap early to steer right, or wait longer to turn left. Half-turns build momentum. Press **P** or **Esc** to pause.
 
+![TENSION’s orange-edged static core, sliding core and rotating arm, and its pink tether cutter](docs/tension-hazards.webp)
+
 Both particles must clear the orange rims and moving arms. Only pink blades cut the connecting line. Your highest anchor earns one point per metre. Gold diamonds add bonus points once per altitude band. The double diamonds inside tighter passages are worth more. Your best score stays on this device.
 
 - The game lives in `games/tension/` and is served through the relative link `site/games/tension`. Open `?sandbox` to practice without obstacles or changing your best. Use `?seed=27` to try another reproducible course.
 - `physics.js` defines the 120 Hz spring model, transfer, launch limits and tuning. `course.js` generates a bounded window of the shaft. `run.js` handles contacts and scoring.
 - `view.js` contains camera tuning, motion trails and the filament. `demo.js` and `obstacles.js` draw the opening loops and mechanisms. `audio.js` synthesizes the instrument and sound effects.
 - `tests/tension.test.js` checks steering, recovery, stability, scoring and blade contact. `tests/tension-route.js` records the 425 m run used in simulation and browser touch tests.
+
+**Obstacle design shortlist**
+
+- Try lighter obstacles drawn with flowing lines.
+- Experiment with new obstacle shapes and alternate routes.
 
 ## FLUX
 
