@@ -1,12 +1,35 @@
 # Arcade
 
-[Play the arcade](https://thewholegovernment.github.io/arcade/) · [ZENO](https://thewholegovernment.github.io/arcade/zeno/) · [FLUX](https://thewholegovernment.github.io/arcade/games/flux/) · [TENSION](https://thewholegovernment.github.io/arcade/games/tension/) · [Orbit](https://thewholegovernment.github.io/orbit-game/)
+[Play the arcade](https://thewholegovernment.github.io/arcade/) · [ZENO](https://thewholegovernment.github.io/arcade/zeno/) · [FLUX](https://thewholegovernment.github.io/arcade/games/flux/) · [TENSION](https://thewholegovernment.github.io/arcade/games/tension/) · [PERIAPSIS](https://thewholegovernment.github.io/arcade/games/periapsis/) · [Orbit](https://thewholegovernment.github.io/orbit-game/)
 
 The arcade is a collection of small static browser games. Give each game a directory under `site/` with its own `index.html`. Use relative asset URLs and add a card to `site/index.html`. Orbit lives in a separate repository.
 
 ## Run locally
 
 Serve `site/` with `python3 -m http.server 3000 --directory site` or `npm start`. Open the server root to choose a game. There is no compilation step. The browser needs no external assets, runtime packages, accounts or keys.
+
+## PERIAPSIS
+
+Open `/games/periapsis/`. Hold a finger, the mouse button or **Space** to curve. Release to fly straight. The arrow beside the particle shows the next turn. Violet curves clockwise and mint curves counterclockwise. A quick tap changes the next direction with very little steering. Press **P** or **Esc** to pause.
+
+Try a half-second hold, coast along the first gold motes, then hold for another half second to straighten out. Red edges end the run. You can fly back down, circle and line up another approach. Each metre of new height scores one point. Gold motes add two points each. Looping back through a collected mote earns no extra points. The results screen shows the whole flight and saves your best locally.
+
+### Movement lab
+
+Append `?sandbox` for an open practice space, or `?seed=27` to try a different course. The three steering models can also be compared on the same course by omitting `sandbox&`. Practice and alternative control models leave the stored best alone.
+
+| URL suffix | What to try | What happens |
+| --- | --- | --- |
+| `?sandbox&mode=a` | Two equal holds separated by a coast | The second turn restores the original heading. The straight segment lets you choose how far sideways to travel. |
+| `?sandbox&mode=b` | Keep a steady press and release rhythm | The particle weaves smoothly but holding a straight line takes constant corrections. |
+| `?sandbox&mode=c` | Correct a clockwise overshoot | With only clockwise turns, returning to the old heading requires most of a loop. |
+
+A is the default. At the current settings a 75 ms tap changes heading by about 2°, a half-second hold by 39°, and a sustained hold completes the first revolution in about 1.94 seconds.
+
+- `games/periapsis/` is served via the relative link at `site/games/periapsis`. The game uses the arcade font and has no runtime dependencies.
+- `flight.js` contains the 120 Hz movement model and tuning. `course.js` generates a moving window of seeded formations, including a channel traced from the actual steering model. `run.js` handles contacts and scoring.
+- `view.js` follows the tangent or the centre of a tight loop. `ribbon.js` draws the trail, direction cue and final flight path. `forms.js`, `demo.js` and `audio.js` provide the hazards, opening and sound.
+- `tests/periapsis-route.js` records a 614 m touch run. The simulation and browser checks replay it, including inputs that land between rendered frames.
 
 ## TENSION
 

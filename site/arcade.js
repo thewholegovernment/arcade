@@ -83,10 +83,20 @@ addEventListener('keydown', (e) => {
   const i = games.indexOf(document.activeElement)
   const direction = e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? -1 : 1
   const vertical = e.key === 'ArrowUp' || e.key === 'ArrowDown'
-  const columns = games.filter((a) => a.offsetTop === games[0].offsetTop).length
-  const step = vertical && columns < games.length && i >= 0 ? columns : 1
+  if (vertical && i >= 0) {
+    // The last row can be shorter than the first. Move to the closest card in the next row.
+    const rows = [...new Set(games.map((a) => a.offsetTop))]
+    if (rows.length > 1) {
+      const row = rows.indexOf(games[i].offsetTop)
+      const y = rows[(row + direction + rows.length) % rows.length]
+      const distance = (a) => Math.abs(a.offsetLeft - games[i].offsetLeft)
+      const next = games.filter((a) => a.offsetTop === y).sort((a, b) => distance(a) - distance(b))
+      next[0].focus()
+      return
+    }
+  }
   const from = i < 0 && direction < 0 ? 0 : i
-  games[(from + direction * step + games.length) % games.length].focus()
+  games[(from + direction + games.length) % games.length].focus()
 })
 addEventListener('pageshow', () => {
   try {
