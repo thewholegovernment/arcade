@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"
+    />
+    <meta name="theme-color" content="#060b11" />
+    <title>ZENO · Arcade</title>
+    <link rel="icon" href="mark.svg" />
+    <link rel="stylesheet" href="zeno.css" />
+  </head>
+  <body>
+    <svg width="0" height="0" style="position: absolute" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="volume" viewBox="0 0 24 24">
+        <path d="M3 9h4l5-4v14l-5-4H3Z" />
+        <path class="waves" d="M16 9q3 3 0 6m3-9q6 6 0 12" />
+      </symbol>
+      <symbol id="muted" viewBox="0 0 24 24">
+        <path d="M3 9h4l5-4v14l-5-4H3Zm13 1 5 5m0-5-5 5" />
+      </symbol>
+      <symbol id="expand" viewBox="0 0 24 24">
+        <path d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5" />
+      </symbol>
+      <symbol id="shrink" viewBox="0 0 24 24">
+        <path d="M9 4v5H4m11-5v5h5M4 15h5v5m6 0v-5h5" />
+      </symbol>
+      <symbol id="grid" viewBox="0 0 24 24">
+        <path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z" />
+      </symbol>
+      <symbol id="back" viewBox="0 0 24 24"><path d="m10 5-7 7 7 7M4 12h17" /></symbol>
+      <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4v16l14-8Z" /></symbol>
+    </svg>
+    <main id="stage">
+      <canvas
+        aria-label="ZENO. Hold or drag to freeze the white particle or any glowing mechanism core. Reach the gold portal."
+      ></canvas>
+      <section id="home">
+        <a href="../"
+          ><svg><use href="#back" /></svg> Arcade</a
+        >
+        <svg class="logo" role="img" aria-label="ZENO" viewBox="0 0 250 44">
+          <path d="M1 2h39L3 42h39M70 2h35M70 22h30M70 42h35M135 43V2l37 40V1" />
+          <circle cx="226" cy="22" r="20" />
+        </svg>
+        <div class="hint">Hold to stop time</div>
+        <button id="start" class="primary">
+          <svg><use href="#play" /></svg><span>Begin</span>
+        </button>
+        <button class="choose">
+          <svg><use href="#grid" /></svg>Chambers
+        </button>
+      </section>
+      <section id="hud" hidden>
+        <header>
+          <button id="retry" aria-label="Restart chamber">
+            <svg viewBox="0 0 24 24"><path d="M4 10a8.4 8.4 0 1 1 1.4 7M4 4v6h6" /></svg>
+          </button>
+          <span id="number"></span>
+          <button id="pause" aria-label="Pause">
+            <svg viewBox="0 0 24 24"><path stroke-width="3" d="M8 5v14m8-14v14" /></svg>
+          </button>
+        </header>
+        <div id="caption" aria-live="polite">
+          <h1></h1>
+          <div class="hint"></div>
+          <span id="instruction"></span>
+        </div>
+      </section>
+      <section class="overlay" id="menu" hidden>
+        <div class="hint">Paused</div>
+        <h1></h1>
+        <p id="tip"></p>
+        <button class="primary" id="resume">
+          <svg><use href="#play" /></svg>Resume
+        </button>
+        <button class="choose">
+          <svg><use href="#grid" /></svg>Chambers
+        </button>
+        <button class="home">Title screen</button>
+      </section>
+      <section class="overlay" id="picker" hidden>
+        <button id="backButton" aria-label="Back">
+          <svg><use href="#back" /></svg>
+        </button>
+        <h1>Chambers</h1>
+        <div id="chambers"></div>
+        <div class="hint" id="count"></div>
+      </section>
+      <section class="overlay" id="end" hidden>
+        <div class="hint"></div>
+        <h1></h1>
+        <button class="choose">
+          <svg><use href="#grid" /></svg>Chambers
+        </button>
+        <button class="home">Title screen</button>
+      </section>
+      <aside>
+        <button id="mute" aria-label="Mute">
+          <svg><use href="#volume" /></svg>
+        </button>
+        <button id="fullscreen" aria-label="Fullscreen">
+          <svg><use href="#expand" /></svg>
+        </button>
+      </aside>
+    </main>
+    <script type="module" src="game.js"></script>
+  </body>
+</html>

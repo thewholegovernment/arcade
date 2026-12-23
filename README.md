@@ -1,0 +1,36 @@
+# Arcade
+
+[Play the arcade](https://thewholegovernment.github.io/arcade/) · [ZENO](https://thewholegovernment.github.io/arcade/zeno/) · [Orbit](https://thewholegovernment.github.io/orbit-game/)
+
+The arcade is a collection of small static browser games. Give each game a directory under `site/` with its own `index.html`. Use relative asset URLs and add a card to `site/index.html`. Orbit lives in a separate repository.
+
+## Run locally
+
+Serve `site/` with `python3 -m http.server 3000 --directory site` or `npm start`. Open the server root for the arcade or `/zeno/` for the game. There is no compilation step. The browser needs no external assets, runtime packages, accounts or keys.
+
+## ZENO
+
+Tap to set the chamber in motion. Hold anywhere to stop time within a circle, drag the circle to reposition it, and release to restore motion. Glowing cores mark what you can freeze. You can stop the white particle too. Reach the gold portal.
+
+Red mechanisms are dangerous in motion. Freeze them to make solid silver surfaces. Put the edge of the field over a pivot to leave the particle free. Pause for a chamber clue. Use **R** to retry or **Esc** to pause and resume on desktop. The title screen and pause menu have sound and fullscreen controls on supported browsers. Progress and the fastest run for each chamber stay in local storage.
+
+- `site/zeno/levels.js` defines the chambers, mechanism helpers and clues.
+- `site/zeno/physics.js` contains tuning parameters, the 120 Hz simulation, local motor clocks and capsule contacts. The logical board is 360 × 640.
+- `site/zeno/view.js`, `audio.js` and `game.js` handle drawing, Web Audio, input, menus and persistence.
+- `tests/solutions.js` stores one winning input sequence per chamber. Times are in simulation seconds. When one hold ends as another starts, the browser replay moves the same pointer.
+
+## Verify and publish
+
+Run `npm test` with Node 24 for the physics and replay checks. For the touch and desktop browser checks, start the local server and run the following in a second terminal.
+
+```sh
+npm ci
+npx playwright install chromium
+npm run test:browser
+```
+
+To use an existing installation, skip the browser download and set `CHROMIUM` to the executable path. Set `ARCADE_URL` with a trailing slash to test another server. The mobile checks send touch events to Chromium using a controlled animation clock. The desktop check plays in real time.
+
+The Pages workflow checks pushes to `main` and publishes only `site/` after the tests pass. Select **GitHub Actions** as the publishing source in the repository’s Pages settings.
+
+Space Grotesk is distributed under the [SIL Open Font License](site/assets/Space-Grotesk-LICENSE.txt).
