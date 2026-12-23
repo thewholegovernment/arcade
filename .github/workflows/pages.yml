@@ -22,11 +22,12 @@ jobs:
           node-version: 24
       - run: npm test
       - run: npm ci
+      - run: npx playwright install chromium --only-shell
       - name: Play all chambers with touch input
         run: |
           npm start &
           curl --retry 10 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:3000/ -o /dev/null
-          CHROMIUM="$(command -v google-chrome)" npm run test:browser
+          npm run test:browser
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
@@ -42,3 +43,9 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+      - name: Check published pages
+        env:
+          BASE: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          curl -fsSL --retry 5 --retry-all-errors "${BASE%/}/" | grep -F 'href="./zeno/"'
+          curl -fsSL --retry 5 --retry-all-errors "${BASE%/}/zeno/" | grep -F 'src="game.js"'

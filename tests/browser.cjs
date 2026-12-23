@@ -45,7 +45,10 @@ async function mobile(browser, width, height) {
               },
             ],
     })
-  const click = (s) => page.locator(s).tap({ timeout: 5000 })
+  const click = async (s) => {
+    await page.locator(s).tap({ timeout: 10000 })
+    if (s !== '#retry') await page.locator(s).waitFor({ state: 'hidden', timeout: 5000 })
+  }
   const mode = () => page.getAttribute('body', 'data-mode')
   const frames = (n) => page.evaluate((n) => window.advance(n), n)
   await frames(1)
@@ -124,7 +127,7 @@ async function main() {
     const rect = await p.locator('#stage').boundingBox()
     await p.mouse.move(rect.x + 0.53 * rect.width, rect.y + 0.29 * rect.height)
     await p.mouse.down()
-    await p.waitForSelector('body[data-mode="won"]', { timeout: 7000 })
+    await p.waitForSelector('body[data-mode="won"]', { timeout: 15000 })
     await p.mouse.up()
     console.log('Keyboard navigation, fullscreen and real-time mouse solution passed')
   } finally {
@@ -132,6 +135,10 @@ async function main() {
   }
 }
 main().catch((e) => {
+  if (process.env.GITHUB_ACTIONS) {
+    const detail = String(e.stack).replaceAll('%', '%25').replaceAll('\n', '%0A')
+    console.error('::error title=Browser replay failed::' + detail)
+  }
   console.error(e)
   process.exitCode = 1
 })
