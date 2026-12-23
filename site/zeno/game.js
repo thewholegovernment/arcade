@@ -151,6 +151,20 @@ canvas.onpointerup =
       if (e.pointerId === pointer) release()
     }
 canvas.oncontextmenu = (e) => e.preventDefault()
+// Chromium can suppress a synthesized click just after a drag, even though
+// the button received a complete tap. Consume that tap exactly once.
+$('#stage').addEventListener(
+  'touchend',
+  (e) => {
+    const button = e.target.closest('button')
+    if (!button || !e.cancelable) return
+    e.preventDefault()
+    const touch = e.changedTouches[0]
+    const target = document.elementFromPoint(touch.clientX, touch.clientY)
+    if (button.contains(target)) button.click()
+  },
+  { passive: false },
+)
 $('#start').onclick = () => ready(index)
 $('#retry').onclick = () => ready(index)
 $('#pause').onclick = pause
