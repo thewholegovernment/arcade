@@ -23,7 +23,7 @@ jobs:
       - run: npm test
       - run: npm ci
       - run: npx playwright install chromium --only-shell
-      - name: Play all chambers with touch input
+      - name: Play Arcade with touch, mouse and keyboard
         run: |
           npm start &
           curl --retry 10 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:3000/ -o /dev/null
@@ -51,3 +51,5 @@ jobs:
           curl -fsSL --retry 5 --retry-all-errors "${BASE%/}/zeno/" | grep -F 'src="game.js"'
           curl -fsSL --retry 5 --retry-all-errors "${BASE%/}/games/flux/" | grep -F 'src="game.js"'
           curl -fsSL --retry 5 --retry-all-errors "${BASE%/}/games/flux/physics.js" | grep -F 'export function step'
+          curl -fsSL --retry 5 --retry-all-errors "${BASE%/}/games/tension/" | grep -F 'src="game.js"'
+          curl -fsSL --retry 5 --retry-all-errors "${BASE%/}/games/tension/physics.js" | grep -F 'export function swing'

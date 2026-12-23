@@ -81,8 +81,12 @@ addEventListener('keydown', (e) => {
   if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(e.key)) return
   e.preventDefault()
   const i = games.indexOf(document.activeElement)
-  const next = e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? -1 : 1
-  games[((i < 0 && next < 0 ? 0 : i) + next + games.length) % games.length].focus()
+  const direction = e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? -1 : 1
+  const vertical = e.key === 'ArrowUp' || e.key === 'ArrowDown'
+  const columns = games.filter((a) => a.offsetTop === games[0].offsetTop).length
+  const step = vertical && columns < games.length && i >= 0 ? columns : 1
+  const from = i < 0 && direction < 0 ? 0 : i
+  games[(from + direction * step + games.length) % games.length].focus()
 })
 addEventListener('pageshow', () => {
   try {

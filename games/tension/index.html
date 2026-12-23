@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no"
+    />
+    <meta name="theme-color" content="#050911" />
+    <title>TENSION · Arcade</title>
+    <link rel="icon" href="mark.svg" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body data-screen="title">
+    <svg width="0" height="0" style="position: absolute" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="loud" viewBox="0 0 24 24">
+        <path d="M3 9h4l5-4v14l-5-4H3Zm13 0q3 3 0 6m3-9q6 6 0 12" />
+      </symbol>
+      <symbol id="quiet" viewBox="0 0 24 24">
+        <path d="M3 9h4l5-4v14l-5-4H3Zm13 1 5 5m0-5-5 5" />
+      </symbol>
+      <symbol id="full" viewBox="0 0 24 24">
+        <path d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5" />
+      </symbol>
+      <symbol id="exit" viewBox="0 0 24 24">
+        <path d="M9 4v5H4m11-5v5h5M4 15h5v5m6 0v-5h5" />
+      </symbol>
+      <symbol id="cup" viewBox="0 0 24 24">
+        <path d="M6 4h12v5a6 6 0 0 1-12 0zm0 2H2q0 7 5 6m11-6h4q0 7-5 6m-5 3v5m-4 0h8" />
+      </symbol>
+    </svg>
+    <canvas id="sky" aria-label="Tap, click or press space to switch anchors and climb."></canvas>
+    <main>
+      <nav>
+        <a aria-label="Back to Arcade" href="../../"
+          ><svg viewBox="0 0 24 24"><path d="m10 5-7 7 7 7M4 12h17" /></svg> Arcade</a
+        >
+        <button id="sound" aria-label="Mute">
+          <svg><use href="#loud" /></svg>
+        </button>
+        <button id="fullButton" aria-label="Fullscreen">
+          <svg><use href="#full" /></svg>
+        </button>
+      </nav>
+
+      <section id="title">
+        <h1>
+          <svg viewBox="0 0 516 58" role="img" aria-label="TENSION">
+            <g fill="currentColor" stroke="none" fill-rule="evenodd">
+              <path d="M0 1H64V10H37V57H27V10H0Z" />
+              <path d="M81 1H138V10H81ZM81 24H130V33H81ZM81 48H138V57H81Z" />
+              <path id="n" d="M159 1H170L215 44V1H225V57H214L169 14V57H159Z" />
+              <path
+                d="M306 1V10H264Q256 10 256 17T264 24H290Q308 24 308 40Q308 57 290 57H246V48H289Q298 48 298 40Q298 33 289 33H264Q246 33 246 17Q246 1 264 1Z"
+              />
+              <path d="M329 1H339V57H329Z" />
+              <path
+                d="M389 0H403C442 0 442 58 403 58H389C350 58 350 0 389 0M390 9C363 9 363 49 390 49H402C429 49 429 9 402 9Z"
+              />
+              <use href="#n" x="291" />
+            </g>
+          </svg>
+        </h1>
+        <div id="launch">
+          <button id="start" class="action">
+            <svg viewBox="0 0 28 28">
+              <circle cx="14" cy="14" r="11" stroke-width="1" opacity=".45" />
+              <circle cx="14" cy="14" r="6" />
+              <circle cx="14" cy="14" r="1.4" fill="currentColor" /></svg
+            >Tap to switch anchors
+          </button>
+          <p id="record">
+            <svg><use href="#cup" /></svg>Best <strong>0</strong>
+          </p>
+        </div>
+      </section>
+      <section id="hud" hidden>
+        <header>
+          <output id="score">0</output>
+          <span id="best">Best 0</span>
+          <button id="pause" aria-label="Pause">
+            <svg viewBox="0 0 24 24"><path stroke-width="3" d="M8 5v14m8-14v14" /></svg>
+          </button>
+        </header>
+        <div id="chain"></div>
+      </section>
+      <section id="paused" class="overlay" hidden>
+        <h2>Paused</h2>
+        <button id="resume" class="action">Resume</button>
+        <button id="restart">Restart</button>
+        <button class="home">Title screen</button>
+      </section>
+      <section id="over" class="overlay" hidden aria-live="polite">
+        <p id="cause"></p>
+        <h2 id="final"></h2>
+        <div id="results">
+          <span>Best <b id="high"></b></span><span>Height <b id="height"></b></span>
+        </div>
+        <button id="retry" class="action">
+          <svg viewBox="0 0 24 24"><path d="M4 10a8.4 8.4 0 1 1 1.4 7M4 4v6h6" /></svg>Tap to retry
+        </button>
+        <button class="home">Title screen</button>
+      </section>
+    </main>
+    <script src="game.js" type="module"></script>
+  </body>
+</html>

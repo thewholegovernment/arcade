@@ -9,7 +9,7 @@
 }
 body {
   margin: 0;
-  background: radial-gradient(ellipse at 50% 36%, #21173b 0, #100e20 41%, #080810 78%);
+  background: #080810 radial-gradient(ellipse at 50% 36%, #21173b 0, #100e20 41%, #080810 78%);
   background-attachment: fixed;
   color: #fcfaff;
   font:
@@ -28,7 +28,6 @@ header,
 button,
 main,
 h1,
-.games,
 a,
 .play,
 .keys,
@@ -99,18 +98,19 @@ h1 {
   transform: scale(-1, 1);
 }
 .games {
-  width: min(91vw, 1230px);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  width: min(92vw, 1380px);
   gap: clamp(14px, 1.7vw, 26px);
 }
 a {
-  flex: 1;
   position: relative;
   isolation: isolate;
   overflow: hidden;
   aspect-ratio: 1.1;
   justify-content: space-between;
   align-items: flex-end;
-  padding: clamp(15px, 2vw, 32px);
+  padding: clamp(15px, 1.6vw, 26px);
   border-radius: 22px;
   color: white;
   text-decoration: none;
@@ -126,6 +126,10 @@ a {
 .flux {
   --accent: #cfbaff;
   --tint: #150c2b;
+}
+.tension {
+  --accent: #66f3d9;
+  --tint: #071a1e;
 }
 .orbit {
   --accent: #ffb098;
@@ -184,8 +188,8 @@ h2 {
   font-weight: 700;
   line-height: 1;
   margin: 0 0 9px;
-  font-size: clamp(24px, 2.8vw, 42px);
-  letter-spacing: 0.12em;
+  font-size: clamp(23px, 2.35vw, 35px);
+  letter-spacing: 0.1em;
 }
 a div span {
   font-size: clamp(13px, 1.2vw, 16px);
@@ -193,7 +197,7 @@ a div span {
 }
 .play {
   background: var(--accent);
-  width: clamp(42px, 4.1vw, 58px);
+  width: clamp(42px, 3.75vw, 56px);
   aspect-ratio: 1;
   justify-content: center;
   border-radius: 50%;
@@ -234,7 +238,23 @@ kbd:last-child {
     display: none;
   }
 }
-@media (max-width: 710px) {
+@media (max-width: 1023px), (orientation: portrait) {
+  .games {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: min(90vw, 790px);
+  }
+  a {
+    aspect-ratio: 1.32;
+    padding: clamp(18px, 3vw, 26px);
+  }
+  h2 {
+    font-size: clamp(24px, 4vw, 35px);
+  }
+  .play {
+    width: clamp(42px, 6vw, 56px);
+  }
+}
+@media (max-width: 599px) {
   header {
     padding: 22px 6vw;
   }
@@ -261,18 +281,19 @@ kbd:last-child {
     width: 6vw;
   }
   .games {
-    flex-direction: column;
+    grid-template-columns: 1fr;
     width: min(88vw, 430px);
   }
   a {
-    width: 100%;
-    flex: none;
     aspect-ratio: 1.72;
     padding: 18px 20px;
     border-radius: 17px;
   }
   a img {
     object-position: 50% 28%;
+  }
+  .tension img {
+    object-position: 50% 78%;
   }
   a div span,
   button {
