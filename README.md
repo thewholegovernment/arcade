@@ -1,12 +1,25 @@
 # Arcade
 
-[Play the arcade](https://thewholegovernment.github.io/arcade/) · [ZENO](https://thewholegovernment.github.io/arcade/zeno/) · [Orbit](https://thewholegovernment.github.io/orbit-game/)
+[Play the arcade](https://thewholegovernment.github.io/arcade/) · [ZENO](https://thewholegovernment.github.io/arcade/zeno/) · [FLUX](https://thewholegovernment.github.io/arcade/games/flux/) · [Orbit](https://thewholegovernment.github.io/orbit-game/)
 
 The arcade is a collection of small static browser games. Give each game a directory under `site/` with its own `index.html`. Use relative asset URLs and add a card to `site/index.html`. Orbit lives in a separate repository.
 
 ## Run locally
 
 Serve `site/` with `python3 -m http.server 3000 --directory site` or `npm start`. Open the server root for the arcade or `/zeno/` for the game. There is no compilation step. The browser needs no external assets, runtime packages, accounts or keys.
+
+## FLUX
+
+Open `/games/flux/`. Try the droplet on the title screen, then press **Play**. Hold a finger, the mouse button or **Space** to become a solid sphere. Release to flow. Press **P** or **Esc** to pause.
+
+Use solid impacts to bounce off graphite, cross amber absorbers and break cracked glass. Liquid slips through cyan grates and narrow throats. Melt before the red rollers catch the sphere or the pistons close. Collect small silver droplets to replace lost mass. Depth and score records are saved separately on this device.
+
+The game source is in `games/flux/`. A relative link at `site/games/flux` exposes the same files to the local server and Pages. No runtime dependencies are required. The font is shared with the rest of Arcade.
+
+- `tuning.js` sets the 120 Hz physics constants. `physics.js` handles the sphere, liquid constraints, contacts, detached mass and scoring.
+- `course.js` builds the shaft from 15 section types. Use `?seed=1` to replay a course with the same input timing. The generator also takes the current trajectory and mass into account.
+- `metal.js` reconstructs the liquid surface and shades it with a generated reflection map. `view.js`, `machine.js` and `demo.js` draw the shaft and interactive title scene.
+- `tests/flux.test.js` contains the isolated physics chamber, timing checks and a long-distance input policy. `tests/flux-browser.cjs` replays touch, keyboard and mouse input in Chromium.
 
 ## ZENO
 

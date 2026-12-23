@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no"
+    />
+    <meta name="theme-color" content="#090911" />
+    <title>FLUX · Arcade</title>
+    <link rel="icon" href="mark.svg" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <svg width="0" height="0" style="position: absolute" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="loud" viewBox="0 0 24 24">
+        <path d="M3 9h4l5-4v14l-5-4H3Zm13 0q3 3 0 6m3-9q6 6 0 12" />
+      </symbol>
+      <symbol id="quiet" viewBox="0 0 24 24">
+        <path d="M3 9h4l5-4v14l-5-4H3Zm13 1 5 5m0-5-5 5" />
+      </symbol>
+      <symbol id="full" viewBox="0 0 24 24">
+        <path d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5" />
+      </symbol>
+      <symbol id="exit" viewBox="0 0 24 24">
+        <path d="M9 4v5H4m11-5v5h5M4 15h5v5m6 0v-5h5" />
+      </symbol>
+      <symbol id="cup" viewBox="0 0 24 24">
+        <path d="M6 4h12v5a6 6 0 0 1-12 0zm0 2H2q0 7 5 6m11-6h4q0 7-5 6m-5 3v5m-4 0h8" />
+      </symbol>
+      <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="M5 4v16l14-8Z" /></symbol>
+    </svg>
+    <canvas
+      id="world"
+      aria-label="Hold anywhere or press space to form a solid sphere. Release to flow as liquid mercury."
+    ></canvas>
+    <main>
+      <div id="tools">
+        <a href="../../" aria-label="Back to Arcade"
+          ><svg viewBox="0 0 24 24"><path d="m10 5-7 7 7 7M4 12h17" /></svg>Arcade</a
+        >
+        <button id="sound" aria-label="Mute">
+          <svg><use href="#loud" /></svg>
+        </button>
+        <button id="fullscreen" aria-label="Fullscreen">
+          <svg><use href="#full" /></svg>
+        </button>
+      </div>
+      <section id="title">
+        <h1>
+          <svg viewBox="0 0 321 63" aria-label="FLUX" role="img">
+            <defs>
+              <linearGradient id="chrome" x1="0" x2="0" y1="0" y2="1">
+                <stop stop-color="#fff" />
+                <stop offset=".5" stop-color="#f4f6ff" />
+                <stop offset=".53" stop-color="#c2bfdd" />
+                <stop offset="1" stop-color="#f3f5ff" />
+              </linearGradient>
+            </defs>
+            <g transform="translate(15 2) skewX(-14)" fill="url(#chrome)" stroke="none">
+              <path d="M0 0H69V13H0ZM0 24H58V37H17V59H0Z" />
+              <path d="M80 0H98V45H144V59H80Z" />
+              <path
+                d="M151 0H168V35Q168 46 179 46H195Q206 46 206 35V0H223V36Q223 59 200 59H174Q151 59 151 36Z"
+              />
+              <path d="M231 0H253L268 18L284 0H305L279 29L306 59H284L268 41L252 59H230L257 29Z" />
+            </g>
+          </svg>
+        </h1>
+        <div class="instructions">
+          <span
+            ><svg viewBox="0 0 28 28">
+              <circle cx="14" cy="14" r="9" />
+              <path d="M9 14a5 5 0 0 1 5-5" /></svg
+            >Hold to solidify</span
+          >
+          <i></i>
+          <span
+            ><svg viewBox="0 0 28 28">
+              <path d="M14 3q2 4 6 10a7 7 0 1 1-12 0q4-6 6-10Z" />
+              <path d="M10 17q0 3 3 4" /></svg
+            >Release to flow</span
+          >
+        </div>
+        <button class="primary" id="start">
+          <svg><use href="#play" /></svg>Play
+        </button>
+        <div id="record">
+          <svg><use href="#cup" /></svg><span></span>
+        </div>
+      </section>
+      <section id="hud" hidden>
+        <header>
+          <div>
+            <strong><span id="depth">0</span><small> m</small></strong>
+            <div id="mass" role="meter" aria-label="Mass" aria-valuemin="0" aria-valuemax="30">
+              <i></i>
+            </div>
+          </div>
+          <span id="best"></span>
+          <button id="pause" aria-label="Pause">
+            <svg viewBox="0 0 24 24"><path stroke-width="3" d="M8 5v14m8-14v14" /></svg>
+          </button>
+        </header>
+        <div id="cue"></div>
+      </section>
+      <section id="paused" class="modal" hidden>
+        <h2>Paused</h2>
+        <button class="primary" id="resume">
+          <svg><use href="#play" /></svg>Resume
+        </button>
+        <button id="restart">Restart</button>
+        <button class="home">Title screen</button>
+      </section>
+      <section id="over" class="modal" hidden aria-live="polite">
+        <p id="cause"></p>
+        <h2><span id="final"></span><small> m</small></h2>
+        <div id="results">
+          <span>Score<b></b></span><span>Best depth<b></b></span><span>Best score<b></b></span>
+        </div>
+        <button class="primary" id="retry">
+          <svg viewBox="0 0 24 24"><path d="M4 10a8.4 8.4 0 1 1 1.4 7M4 4v6h6" /></svg>Tap to retry
+        </button>
+        <button class="home">Title screen</button>
+      </section>
+    </main>
+    <script type="module" src="game.js"></script>
+  </body>
+</html>

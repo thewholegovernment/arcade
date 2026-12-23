@@ -49,3 +49,5 @@ jobs:
         run: |
           curl -fsSL --retry 5 --retry-all-errors "${BASE%/}/" | grep -F 'href="./zeno/"'
           curl -fsSL --retry 5 --retry-all-errors "${BASE%/}/zeno/" | grep -F 'src="game.js"'
+          curl -fsSL --retry 5 --retry-all-errors "${BASE%/}/games/flux/" | grep -F 'src="game.js"'
+          curl -fsSL --retry 5 --retry-all-errors "${BASE%/}/games/flux/physics.js" | grep -F 'export function step'
