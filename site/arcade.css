@@ -99,8 +99,8 @@ h1 {
 }
 .games {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  width: min(92vw, 1580px);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  width: min(92vw, 980px);
   gap: clamp(14px, 1.4vw, 24px);
 }
 a {
@@ -108,7 +108,7 @@ a {
   isolation: isolate;
   overflow: hidden;
   container-type: inline-size;
-  aspect-ratio: 1.02;
+  aspect-ratio: 1.13;
   justify-content: space-between;
   align-items: flex-end;
   padding: 6.4%;
@@ -135,6 +135,10 @@ a {
 .periapsis {
   --accent: #d0a3ff;
   --tint: #180d2d;
+}
+.spiral {
+  --accent: #ffd98c;
+  --tint: #0c1230;
 }
 .orbit {
   --accent: #ffb098;
@@ -248,40 +252,29 @@ kbd:last-child {
     display: none;
   }
 }
-@media (min-width: 600px) and (max-width: 959px), (min-width: 600px) and (orientation: portrait) {
-  .games {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-    width: min(92vw, 980px);
-  }
-  a {
-    grid-column: span 2;
-    aspect-ratio: 1.13;
-  }
-  /* Center the final pair of cards below the first three. */
-  a:nth-last-child(2) {
-    grid-column: 2 / span 2;
-  }
-}
-@media (min-width: 600px) and (max-width: 959px) and (orientation: landscape) {
+@media (min-width: 600px) and (orientation: landscape) {
   main {
     padding: 8px 0 18px;
   }
   h1 {
-    margin-bottom: 35px;
+    margin-bottom: clamp(30px, 5vh, 52px);
+  }
+  #title {
+    width: min(49vw, 60vh, 552px);
   }
   .games {
-    width: min(92vw, max(550px, 96vh));
+    width: min(92vw, clamp(550px, 109vh, 1120px));
   }
   a {
-    aspect-ratio: 1.23;
+    aspect-ratio: 1.35;
   }
   .keys {
-    margin-top: 28px;
+    margin-top: clamp(28px, 4vh, 44px);
   }
 }
 @media (max-width: 599px) {
   header {
-    padding: 22px 6vw;
+    padding: max(14px, 2.75svh) 5vw;
   }
   .brand {
     font-size: 23px;
@@ -291,51 +284,74 @@ kbd:last-child {
     width: 29px;
   }
   main {
-    padding: 16px 0 32px;
-    min-height: 0;
+    padding: 10px 0 24px;
+    min-height: calc(94svh - 92px);
   }
   h1 {
-    margin-bottom: 36px;
+    margin-bottom: clamp(23px, 4.3svh, 39px);
     gap: 4vw;
   }
   #title {
-    width: 65vw;
+    width: min(65vw, 42svh);
     filter: drop-shadow(0 2px #9979da) drop-shadow(0 3px #4d3078);
   }
   .glints {
     width: 6vw;
   }
   .games {
-    grid-template-columns: 1fr;
-    width: min(88vw, 430px);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: min(92vw, max(320px, 54svh));
+    gap: 2.8vw;
   }
   a {
-    aspect-ratio: 1.72;
-    padding: 18px 20px;
+    aspect-ratio: 1;
     border-radius: 17px;
   }
-  a img {
-    object-position: 50% 28%;
-  }
-  .tension img {
-    object-position: 50% 78%;
-  }
-  .periapsis img {
-    object-position: 50% 58%;
-  }
-  .play {
-    width: 42px;
-  }
-  a div span,
   button {
     font-size: 13px;
-  }
-  button {
     padding: 8px 13px;
   }
+  a div span {
+    font-size: clamp(min(3.5vw, 11px), 6.8cqw, 14px);
+  }
   h2 {
-    font-size: min(8vw, 28px);
     margin-bottom: 5px;
+  }
+}
+@media (max-width: 599px) and (min-aspect-ratio: 54/100) {
+  a {
+    aspect-ratio: 1.1;
+  }
+}
+@media (min-width: 550px) and (max-height: 450px) {
+  header {
+    padding: 12px 3vw;
+  }
+  main {
+    padding: 8px 0 14px;
+    min-height: 0;
+  }
+  h1 {
+    position: absolute;
+    top: 30px;
+    transform: translateY(-50%);
+    gap: 2vw;
+  }
+  .glints {
+    width: 3vw;
+  }
+  #title {
+    width: min(31vw, 265px);
+    filter: drop-shadow(0 2px #9979da) drop-shadow(0 3px #4d3078);
+  }
+  .games {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: min(92vw, max(470px, 190svh - 160px));
+    gap: 12px;
+  }
+  a {
+    aspect-ratio: 1.35;
+    border-radius: 16px;
   }
 }
 @media (prefers-reduced-motion: reduce) {

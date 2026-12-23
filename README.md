@@ -1,12 +1,36 @@
 # Arcade
 
-[Play the arcade](https://thewholegovernment.github.io/arcade/) · [ZENO](https://thewholegovernment.github.io/arcade/zeno/) · [FLUX](https://thewholegovernment.github.io/arcade/games/flux/) · [TENSION](https://thewholegovernment.github.io/arcade/games/tension/) · [PERIAPSIS](https://thewholegovernment.github.io/arcade/games/periapsis/) · [Orbit](https://thewholegovernment.github.io/orbit-game/)
+[Play the arcade](https://thewholegovernment.github.io/arcade/) · [ZENO](https://thewholegovernment.github.io/arcade/zeno/) · [FLUX](https://thewholegovernment.github.io/arcade/games/flux/) · [TENSION](https://thewholegovernment.github.io/arcade/games/tension/) · [PERIAPSIS](https://thewholegovernment.github.io/arcade/games/periapsis/) · [SPIRAL](https://thewholegovernment.github.io/arcade/games/spiral/) · [Orbit](https://thewholegovernment.github.io/orbit-game/)
 
 The arcade is a collection of small static browser games. Give each game a directory under `site/` with its own `index.html`. Use relative asset URLs and add a card to `site/index.html`. Orbit lives in a separate repository.
 
 ## Run locally
 
 Serve `site/` with `python3 -m http.server 3000 --directory site` or `npm start`. Open the server root to choose a game. There is no compilation step. The browser needs no external assets, runtime packages, accounts or keys.
+
+## SPIRAL
+
+Open [SPIRAL](https://thewholegovernment.github.io/arcade/games/spiral/) or serve `/games/spiral/` locally. Hold a finger, the mouse button or **Space** to spiral in and speed up. Release to spiral out and slow down. Alternate short presses and releases to stay near a chosen radius. Press **P** or **Esc** to pause.
+
+Pass inside the first red spoke, then let go to swing around the next one. The gold ring around the score tracks your current lap. Each tenth of a revolution earns one point. Gold diamonds mark optional routes worth two extra points each. The best score stays on this device.
+
+### Practice and tuning
+
+Try [the empty arena](https://thewholegovernment.github.io/arcade/games/spiral/?sandbox) to draw without hazards or scoring. Hold for about half a second, release for the same duration, and repeat to trace petals. Normal play uses a repeatable seed. Change the course with `?seed=27`.
+
+| Practice URL suffix | Movement |
+| --- | --- |
+| `?sandbox` | Damped acceleration and softened inverse radius. A full crossing takes 0.96 seconds. Revolutions take 1.76 seconds at the inner edge and 4.96 seconds at the outer edge. |
+| `?sandbox&drive=direct` | Immediate changes in radial velocity create sharp corners. |
+| `?sandbox&drive=ramp` | Constant acceleration preserves more radial drift between short taps. |
+| `?sandbox&curve=linear` | Angular speed varies linearly with radius. |
+| `?sandbox&curve=inverse` or `?sandbox&curve=square` | Compare reciprocal and inverse-square curves between the same speed limits. |
+| `?sandbox&curve=uniform` | A fixed three-second revolution isolates radial control. |
+
+- `games/spiral/` is served through the relative link `site/games/spiral`. It shares the arcade font and has no runtime dependencies.
+- `physics.js` contains the 120 Hz polar model and tuning. `patterns.js` combines authored sequences with seeded variations and estimates the angle needed to switch lanes. `run.js` handles moving geometry, collisions and scoring.
+- `view.js`, `instrument.js`, `light.js`, `hazards.js` and `demo.js` draw the fixed dial, trails and rotating mechanisms. `audio.js` generates the music and effects.
+- `tests/spiral-route.js` records a 97-point run. `tests/spiral.test.js` checks steering, geometry and long seeded runs. `tests/spiral-browser.cjs` plays the recorded touch sequence at two frame rates and checks desktop controls.
 
 ## PERIAPSIS
 

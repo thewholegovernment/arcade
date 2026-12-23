@@ -5,7 +5,7 @@
   "scripts": {
     "start": "python3 -m http.server 3000 --directory site",
     "test": "node --test",
-    "test:browser": "node tests/browser.cjs && node tests/flux-browser.cjs && node tests/tension-browser.cjs && node tests/periapsis-browser.cjs"
+    "test:browser": "node tests/browser.cjs && node tests/flux-browser.cjs && node tests/tension-browser.cjs && node tests/periapsis-browser.cjs && node tests/spiral-browser.cjs"
   },
   "devDependencies": {
     "playwright": "1.62.1"

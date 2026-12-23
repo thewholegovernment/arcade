@@ -1,0 +1,26 @@
+// Phone playthrough, seed 1. Pairs of hold and release durations at 120 Hz.
+// Navigates 14 encounters and collects 13 diamonds before clipping an arc.
+export const route = [
+  [80, 268],
+  [87, 22],
+  [23, 175],
+  [35, 58],
+  [81, 20],
+  [17, 147],
+  [34, 20],
+  [85, 31],
+  [36, 26],
+  [23, 59],
+  [24, 22],
+  [20, 22],
+  [21, 97],
+  [36, 32],
+  [132, 183],
+  [39, 29],
+  [109, 169],
+  [32, 36],
+  [86, 30],
+  [19, 19],
+  [29, 379],
+  [72, 120],
+]

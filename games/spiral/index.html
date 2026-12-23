@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no"
+    />
+    <meta name="theme-color" content="#050911" />
+    <title>SPIRAL · Arcade</title>
+    <link rel="icon" href="mark.svg" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body data-screen="title">
+    <svg width="0" height="0" style="position: absolute" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="loud" viewBox="0 0 24 24">
+        <path d="M3 9h4l5-4v14l-5-4H3Zm13 0q3 3 0 6m3-9q6 6 0 12" />
+      </symbol>
+      <symbol id="quiet" viewBox="0 0 24 24">
+        <path d="M3 9h4l5-4v14l-5-4H3Zm13 1 5 5m0-5-5 5" />
+      </symbol>
+      <symbol id="full" viewBox="0 0 24 24">
+        <path d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5" />
+      </symbol>
+      <symbol id="exit" viewBox="0 0 24 24">
+        <path d="M9 4v5H4m11-5v5h5M4 15h5v5m6 0v-5h5" />
+      </symbol>
+      <symbol id="cup" viewBox="0 0 24 24">
+        <path d="M6 4h12v5a6 6 0 0 1-12 0zm0 2H2q0 7 5 6m11-6h4q0 7-5 6m-5 3v5m-4 0h8" />
+      </symbol>
+    </svg>
+    <canvas id="plate" aria-hidden="true"></canvas>
+    <canvas
+      id="sky"
+      aria-label="Hold to spiral in. Release to spiral out. Use touch, mouse or space."
+    ></canvas>
+    <main>
+      <nav>
+        <a aria-label="Back to Arcade" href="../../"
+          ><svg viewBox="0 0 24 24"><path d="m10 5-7 7 7 7M4 12h17" /></svg> Arcade</a
+        >
+        <button id="sound" aria-label="Mute">
+          <svg><use href="#loud" /></svg>
+        </button>
+        <button id="fullButton" aria-label="Fullscreen">
+          <svg><use href="#full" /></svg>
+        </button>
+      </nav>
+
+      <section id="title">
+        <h1>
+          <svg viewBox="0 0 493 73" role="img" aria-label="SPIRAL">
+            <g stroke-width="6.75" stroke-linecap="square" stroke-linejoin="round">
+              <path d="M60 6H21A15.15 15.15 0 0 0 21 36.3H47A15.15 15.15 0 0 1 47 66.6H6" />
+              <path d="M103 66V6H143A17 17 0 0 1 143 40H119" />
+              <path d="M203 6V66M250 66V6H290A17 17 0 0 1 290 40H266M284 40L307 66" />
+              <path d="M342 66L373 6L405 66M442 6V66H488" />
+            </g>
+            <circle cx="373" cy="53" r="5" fill="#ffd585" stroke="none" />
+          </svg>
+        </h1>
+        <div id="launch">
+          <button class="action" id="start">
+            <svg viewBox="0 0 26 26">
+              <path
+                d="M13 24C19 24 24 19 24 13S19 2 13 2C7 2 2 6 2 12C2 22 18 24 18 13C18 7 9 7 9 13C9 15 11 16 13 15"
+              />
+            </svg>
+            Hold to spiral in
+          </button>
+          <p id="release">Release to spiral out</p>
+          <p id="record">
+            <svg><use href="#cup" /></svg> Best <strong>0</strong>
+          </p>
+        </div>
+      </section>
+      <section id="hud" hidden>
+        <header>
+          <p id="best">
+            <svg><use href="#cup" /></svg><span>Best</span> <strong>0</strong>
+          </p>
+          <button id="pause" aria-label="Pause">
+            <svg viewBox="0 0 24 24"><path stroke-width="3" d="M8 5v14m8-14v14" /></svg>
+          </button>
+        </header>
+        <output id="score" aria-live="off">0</output>
+      </section>
+      <section id="paused" class="overlay" hidden>
+        <h2>Paused</h2>
+        <button class="action" id="resume">Resume</button>
+        <button id="restart">Restart</button>
+        <button class="home">Title screen</button>
+      </section>
+      <section id="over" class="overlay" hidden aria-live="polite">
+        <p id="label">Score</p>
+        <h2 id="final"></h2>
+        <div id="results">
+          <span>Best <b id="high"></b></span><span>Revolutions <b id="laps"></b></span>
+        </div>
+        <button id="retry" class="action">
+          <svg viewBox="0 0 24 24"><path d="M4 10a8.4 8.4 0 1 1 1.4 7M4 4v6h6" /></svg> Tap to retry
+        </button>
+        <button class="home">Title screen</button>
+      </section>
+    </main>
+    <script src="game.js" type="module"></script>
+  </body>
+</html>
