@@ -92,6 +92,7 @@ function pineRiver() {
     water: 0,
     goal: 65,
     drop: 6,
+    expert: 815,
     budget: 1250,
     span: 76,
   }

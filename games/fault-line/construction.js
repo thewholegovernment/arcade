@@ -1,4 +1,4 @@
-import { properties, sections } from './materials.js'
+import { properties, sections, materials } from './materials.js'
 
 export function builder() {
   const nodes = [],
@@ -36,4 +36,50 @@ export function footing(data, x, top, width, height) {
 }
 export function structure({ nodes, members, foundations }) {
   return { nodes, members, foundations }
+}
+
+// A hollow steel section. Area is the actual steel in both faces, not
+// the enclosing rectangle used for collision detection.
+export function steel(width, area, name, joint = 'splice') {
+  return { section: { material: 'steel', name, width, area, joint } }
+}
+
+// Household loads have private free nodes. Reuse a pair across multiple
+// offset pieces of a machine to give it a bolted housing and a heavy bed.
+export function prop(data, tag, x, y, length, width, mass, options = {}) {
+  const { material = 'timber', nodes, offset = 0, group = 'contents', name = tag } = options
+  const [a, b] = nodes ?? [data.node(x - length / 2, y), data.node(x + length / 2, y)]
+  const section = {
+    material,
+    name,
+    width,
+    area: mass / (length * materials[material].density),
+    joint: 'bolted',
+  }
+  return Object.assign(data.add('girder', a, b, { section, offset }), {
+    prop: tag,
+    group,
+    locked: 'Contents',
+    cost: 0,
+  })
+}
+export function protect(data, group, reason) {
+  for (const b of data.members)
+    if (b.group === group) {
+      b.protected = true
+      b.locked = reason
+    }
+}
+export function building(data, config) {
+  return {
+    ...structure(data),
+    water: -Infinity,
+    terrain: [
+      [-150, 0],
+      [150, 0],
+    ],
+    ...config,
+    camera: { ...config.camera, cutaway: true },
+    goal: config.conditions[0].percent ?? 100,
+  }
 }

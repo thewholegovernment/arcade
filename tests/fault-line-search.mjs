@@ -1,39 +1,69 @@
+// Search uses the same clock, removal queue and adjudication as a live game.
+// Each argument is a separate plan. Example: 6 '1,6|11|16/1/0.5'
 import { levels } from '../games/fault-line/levels/index.js'
-import { build, settle, step, remove } from '../games/fault-line/physics.js'
-import { progress } from '../games/fault-line/objective.js'
+import { experiment } from '../games/fault-line/experiment.js'
 const [, , number, ...plans] = process.argv
-const level = levels[number - 1],
-  base = settle(build(level))
+const level = levels[number - 1]
+if (!level) throw Error('Choose a site from 1 to ' + levels.length)
+const game = experiment(level),
+  s = game.state
 if (!plans.length)
   console.table(
-    base.bodies.map(({ id, name, cost, x, y, locked }) => ({
+    level.members.map(({ id, name, group, cost, x, y, locked }) => ({
       id,
       name,
-      cost: locked ? 'protected' : cost,
+      group,
+      cost: locked || cost,
       x,
       y,
     })),
   )
 for (const plan of plans.length ? plans : ['']) {
-  const ids = plan ? plan.split(',').map(Number) : []
+  const [cuts, ...delays] = plan.split('/')
+  const stages = cuts.split('|')
   if (
-    ids.some((id) => !base.bodies[id] || base.bodies[id].locked) ||
-    new Set(ids).size !== ids.length
+    stages.length > (level.sequential ? 3 : 1) ||
+    delays.length > 2 ||
+    (!level.sequential && delays.length)
   )
-    throw Error('Each cut must be unique and selectable')
-  const w = structuredClone(base)
-  remove(w, ids)
-  let peak = 0
-  for (let i = 0; i < (ids.length ? Number(process.env.STEPS || 840) : 3600); i++) {
-    step(w)
-    peak = Math.max(peak, progress(w))
+    throw Error('This site cannot run that many stages or delays')
+  game.reset('plan')
+  game.edits('clear')
+  if (level.sequential)
+    for (let i = 0; i < 2; i++) {
+      const seconds = Number(delays[i] ?? 1)
+      if (!(seconds >= 0.25 && seconds <= 4 && Number.isInteger(seconds * 4)))
+        throw Error('Use quarter seconds from .25 to 4')
+      game.edits('delay', [i, seconds])
+    }
+  stages.forEach((stage, i) => {
+    game.edits('stage', i)
+    if (!stage) return
+    for (const id of stage.split(',').map(Number)) {
+      if (!level.members[id] || level.members[id].locked || s.selected.has(id))
+        throw Error('Invalid or restricted cut ' + id)
+      game.edits('mark', id)
+    }
+  })
+  game.reset('sim')
+  let peak = 0,
+    decision
+  const steps = Number(process.env.STEPS || (plan ? (level.conditions ? 2400 : 960) : 3600))
+  for (let i = 0; i < steps; i++) {
+    game.advance()
+    peak = Math.max(peak, s.progress)
+    if (s.result) decision ??= s.time
+    if (plan && s.result && !process.env.STEPS) break
   }
-  console.log(
-    number,
+  console.log({
+    site: level.name,
     plan,
-    ids.reduce((sum, id) => sum + w.bodies[id].cost, 0),
-    peak.toFixed(2),
-    w.failures,
-    Math.max(...w.bodies.map((b) => b.util)).toFixed(2),
-  )
+    cost: s.cost,
+    stars: s.stars,
+    peak: peak.toFixed(2),
+    decision,
+    feedback: s.feedback || s.result,
+    failures: s.world.failures,
+    util: Math.max(...s.world.bodies.filter((b) => !b.removed).map((b) => b.util)).toFixed(2),
+  })
 }

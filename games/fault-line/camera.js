@@ -5,7 +5,10 @@ const elevation = 0.21,
   sin = Math.sin(elevation),
   cos = Math.cos(elevation)
 const clamp = (x, a, b) => Math.min(b, Math.max(a, x))
-export function viewpoint(canvas, { y: center = 12, width = 96, height = 30.8 } = {}) {
+export function viewpoint(
+  canvas,
+  { y: center = 12, width = 96, height = 30.8, cutaway = false } = {},
+) {
   const camera = new T.OrthographicCamera(-1, 1, 1, -1, 0.1, 600)
   let w,
     h,
@@ -72,12 +75,12 @@ export function viewpoint(canvas, { y: center = 12, width = 96, height = 30.8 } 
     let best = -1,
       cost = Infinity
     for (const b of bodies) {
-      if (b.removed || b.locked) continue
+      if (b.removed || b.reservoir || (b.prop && !b.protected)) continue
       const dx = scale * Math.cos(b.a) * b.length,
         dy = -scale * Math.sin(b.a) * b.length * cos
       const px = sx - w / 2 - scale * (b.x - x)
       const py = sy - h / 2 + scale * (b.y - y) * cos
-      const z = scale * frontZ(b) * sin
+      const z = b.prop ? 0 : scale * frontZ(b) * sin
       const radius = (b.width * scale) / 2
       const tolerance = radius + (touch ? 13 : 6)
       if (
@@ -85,11 +88,17 @@ export function viewpoint(canvas, { y: center = 12, width = 96, height = 30.8 } 
         Math.abs(py) > Math.abs(dy) * 0.5 + z + tolerance
       )
         continue
-      for (let side = 1; side >= -1; side -= 2) {
+      // A cutaway has one exposed frame. Bridges are drawn with two faces.
+      for (let side = 1; side >= (cutaway ? 1 : -1); side -= 2) {
         const qy = py - side * z
         const t = clamp((dx * px + dy * qy) / (dx * dx + dy * dy), -0.5, 0.5)
         const dist = Math.hypot(px - dx * t, qy - dy * t)
-        const rank = dist - Math.min(radius * 0.3, 1.2) + Math.abs(t) * 1.5 + (side < 0 ? 0.9 : 0)
+        const rank =
+          (b.locked ? 3 : 0) +
+          dist -
+          Math.min(radius * 0.3, 1.2) +
+          Math.abs(t) * 1.5 +
+          (side < 0 ? 0.9 : 0)
         if (dist < tolerance && rank < cost) {
           best = b.id
           cost = rank

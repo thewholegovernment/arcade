@@ -12,6 +12,14 @@ const plans = [
   [[0, 6], 640, [9, 12], [9, 11]],
   [[7, 10], 410, [10, 26], [28, 31]],
   [[0, 1, 13, 43], 1380, [13], [13, 43, 61, 62]],
+  [[0, 3, 5], 330, [0, 1], [1, 3, 5, 7, 10]],
+  [[3, 6, 11], 600, [6], [3, 6, 11, 16]],
+  [
+    [0, 1, 3, 5, 7, 11, 15, 20, 21, 23, 25, 27, 31, 35],
+    1960,
+    [50, 51, 53, 55, 57],
+    [0, 1, 3, 5, 7, 20, 21, 23, 25, 27, 50, 51, 53, 55, 57],
+  ],
 ]
 function advance(g, n) {
   for (let i = 0; i < n; i++) g.advance()
@@ -31,12 +39,24 @@ for (const [i, level] of levels.entries()) {
     g.reset('sim')
     advance(g, 3600)
     assert.equal(s.world.failures, 0)
-    assert.ok(s.progress < 1)
+    assert.ok(!s.success)
+    if (level.conditions) assert.equal(s.result, 'lost')
+    else assert.ok(s.progress < 1)
     for (const b of s.world.bodies) {
       const initial = w.bodies[b.id]
-      assert.ok(Math.hypot(initial.x - b.x, initial.y - b.y) < 0.01, b.id + ' drift')
+      // Unattached loads can creep a few centimetres over thirty seconds.
+      const tolerance = b.prop && !b.protected ? 0.03 : 0.01
+      assert.ok(Math.hypot(initial.x - b.x, initial.y - b.y) < tolerance, b.id + ' drift')
       assert.equal(b.util, Math.max(b.connection, b.memberUtil))
-      assert.ok(b.util < 1 && b.shearUtil >= 0 && b.ends.every((e) => e.damage === 0))
+      assert.ok(
+        b.util < 1 &&
+          b.shearUtil >= 0 &&
+          b.ends.every(
+            (e, j) =>
+              e.damage === initial.ends[j].damage &&
+              (level.conditions ? e.damage < 0.004 : e.damage === 0),
+          ),
+      )
       g.inspect(b.id)
       assert.ok(s.inspect.governing && Number.isFinite(s.inspect.connection))
     }
@@ -53,7 +73,7 @@ for (const [i, level] of levels.entries()) {
       g.edits('clear')
       ids.forEach((id) => g.edits('mark', id))
       g.reset('sim')
-      advance(g, 840)
+      advance(g, level.conditions ? 1500 : 840)
       return s.world.bodies.map((b) => [b.x, b.y, b.a, b.broken])
     }
     run(partial)
@@ -64,7 +84,7 @@ for (const [i, level] of levels.entries()) {
     assert.equal(s.cost, cost)
     assert.ok(s.success && s.cost <= level.budget)
     g.reset('sim')
-    advance(g, 840)
+    advance(g, level.conditions ? 1500 : 840)
     assert.deepEqual(
       s.world.bodies.map((b) => [b.x, b.y, b.a, b.broken]),
       result,
@@ -140,13 +160,26 @@ test('Stable site identifiers, best cost and cut count are independent', () => {
     assert.deepEqual(record(tower), {
       completed: true,
       onBudget: true,
+      stars: 2,
       cost: 690,
       count: 2,
       plan: [1, 2, 3],
     })
-    assert.deepEqual(record(cedar), {})
+    assert.deepEqual(record(cedar), { stars: 0 })
     assert.equal(record(pine).cost, 1210)
   } finally {
     delete globalThis.localStorage
   }
+})
+
+test('Zoomed cutaway picks the visible beam, without a second hidden face', () => {
+  const level = levels[4],
+    view = viewpoint({ clientWidth: 1366, clientHeight: 768 }, level.camera)
+  view.magnify(6)
+  const scale = view.update(1)
+  const beam = level.members.find((b) => b.room)
+  const b = { ...beam, x: 0, y: level.camera.y }
+  const offset = scale * frontZ(b) * Math.sin(0.21)
+  assert.equal(view.pick([b], 683, 384 + offset, true), b.id)
+  assert.equal(view.pick([b], 683, 384 - offset, true), -1)
 })

@@ -36,9 +36,9 @@ export async function play(level) {
     saved = false,
     spilled = false
   function step() {
-    game.advance()
+    if (game.advance()) audio.play('snap', 1.25, 0.86)
     const events = state.world.events
-    const tank = state.world.bodies[level.objective.target]
+    const tank = state.world.bodies[level.objective?.target]
     if (tank?.reservoir && !spilled && tank.y < tank.reservoir.spillHeight) {
       spilled = true
       for (const side of [-1, 1])
@@ -76,7 +76,7 @@ export async function play(level) {
       inspected = hover = -1
       bank = 0
       last = performance.now()
-      if (name !== 'plan' && state.count) audio.play('snap', 1.25, 0.86)
+      if (name !== 'plan' && [...state.stages.values()].includes(0)) audio.play('snap', 1.25, 0.86)
     } else if (name === 'hover' || name === 'inspect' || name === 'tap') {
       const id = value ? view.pick(state.world.bodies, value.x, value.y, value.touch) : -1
       if (name === 'hover') {
@@ -85,7 +85,7 @@ export async function play(level) {
         hover = id
       } else {
         inspected = id
-        if (id >= 0 && name === 'tap' && !sim) {
+        if (id >= 0 && name === 'tap' && !sim && !level.members[id].locked) {
           game.edits('mark', id)
           audio.play('timber', 0.44, state.selected.has(id) ? 1.3 : 1)
         }
@@ -94,7 +94,10 @@ export async function play(level) {
       inspected = hover = -1
     } else if (name === 'zoom') view.magnify(value)
     else if (name === 'home') view.home()
-    else if (name === 'stress') state.stress = !state.stress
+    else if (name === 'view' || name === 'stress') {
+      state.view = name === 'stress' ? (state.stress ? 'architecture' : 'stress') : value
+      state.stress = state.view === 'stress'
+    } else if (name === 'overlay') state.overlay = !state.overlay
     else if (name === 'fx' || name === 'ambient') {
       state[name] = !state[name]
       save('fault' + name, state[name] ? 'on' : 'off')
@@ -106,7 +109,7 @@ export async function play(level) {
       }
       if (name === 'step' && state.paused) step()
       if (name === 'speed') state.speed = value
-    } else game.edits(name)
+    } else game.edits(name, value)
     dirty = true
     sync()
   }

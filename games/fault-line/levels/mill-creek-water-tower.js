@@ -54,5 +54,6 @@ export const level = {
   objective: { target: tank.id, elevation: 4.5 },
   description: 'Lower the tank centre to 4.5 m above ground.',
   goal: 100,
+  expert: 640,
   budget: 700,
 }

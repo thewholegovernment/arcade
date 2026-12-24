@@ -66,19 +66,29 @@ function inspector() {
     usage = find('#usage'),
     diagnostic = find('#diagnostic'),
     bar = find('#bar i')
-  let id, used, direction, bending, broken, marked
-  return (member) => {
+  let id, used, direction, bending, broken, marked, stage
+  return (member, assignment) => {
     if (!member) {
       if (!panel.hidden) panel.hidden = true
       return
     }
     if (panel.hidden) panel.hidden = false
-    if (id !== member.id || marked !== member.selected || broken !== member.broken) {
+    if (
+      id !== member.id ||
+      marked !== member.selected ||
+      broken !== member.broken ||
+      stage !== assignment
+    ) {
+      stage = assignment
+      panel.classList.toggle('locked', !!member.locked)
+      find('#part use').setAttribute('href', member.locked ? '#padlock' : '#beam')
       id = member.id
       marked = member.selected
       broken = member.broken
-      name.textContent = member.name + (broken ? ' · Broken joint' : '')
+      name.textContent =
+        member.name + (broken ? ' · Broken joint' : stage != null ? ' · Stage ' + (stage + 1) : '')
       detail.textContent =
+        member.locked ||
         member.material + ' · ' + member.length.toFixed(1) + ' m · ' + cash(member.cost)
       panel.classList.toggle('marked', !!marked)
       panel.classList.toggle('broken', !!broken)
@@ -112,7 +122,139 @@ function inspector() {
   }
 }
 
+// Keep the compact summary visible even when the checklist is closed.
+function objectives() {
+  const goalButton = find('#goals'),
+    tally = find('#tally'),
+    note = find('#feedback'),
+    brief = find('.objective')
+  const checklist = find('#checklist')
+  const close = menu(goalButton, checklist)
+  const requirements = find('#conditions')
+  const targets = find('#targets')
+  let level, oldSummary, oldText, single
+  function update(state, sim) {
+    if (!level) {
+      level = state.world.level
+      single = [{ label: level.description }]
+      find('#expert').textContent = cash(level.expert)
+      for (const label of [
+        'Complete every objective',
+        'Spend ' + cash(level.budget) + ' or less',
+        'Spend ' + cash(level.expert) + ' or less',
+      ]) {
+        const item = document.createElement('li')
+        item.textContent = label
+        targets.append(item)
+      }
+    }
+    single[0].ok = state.success
+    const checks = state.checks?.length ? state.checks : single
+    const met = checks.reduce((n, c) => n + Number(c.ok), 0)
+    const failed = state.result === 'lost'
+    const text = sim && !state.success ? state.feedback || '' : ''
+    if (text !== oldText) {
+      oldText = text
+      note.textContent = text
+      note.hidden = !text
+      brief.hidden = !!text
+    }
+    const summary = met + '/' + checks.length
+    const type = failed ? 'failed' : state.success ? 'passed' : sim ? 'running' : ''
+    if (oldSummary !== summary + type) {
+      oldSummary = summary + type
+      tally.textContent = summary
+      document.body.dataset.outcome = type
+    }
+    if (checklist.hidden) return
+    while (requirements.children.length < checks.length)
+      requirements.append(document.createElement('li'))
+    checks.forEach(({ ok, label, reason, value, culprit }, i) => {
+      const item = requirements.children[i]
+      const missed = failed || culprit != null
+      const status = ok ? 'met' : missed ? 'missed' : 'open'
+      const message = missed && reason ? reason : label + (value ? ' · ' + value : '')
+      if (item.textContent !== message) item.textContent = message
+      if (item.className !== status) item.className = status
+    })
+    const award = state.success ? 'met' : 'open'
+    const classes = [
+      failed ? 'missed' : award,
+      state.cost <= state.budget ? award : 'missed',
+      state.cost <= level.expert ? award : 'missed',
+    ]
+    classes.forEach((name, i) => {
+      if (targets.children[i].className !== name) targets.children[i].className = name
+    })
+  }
+  // Planning has no animation loop, so opening must refresh independently.
+  let current
+  goalButton.addEventListener('click', () => {
+    if (current) update(current, current.mode === 'sim')
+  })
+  return {
+    close,
+    draw(state, sim) {
+      current = state
+      update(state, sim)
+    },
+  }
+}
+
+function timeline() {
+  const container = find('#sequence')
+  if (!document.body.classList.contains('sequential')) return null
+  container.hidden = false
+  find('#stageHelp').hidden = false
+  const buttons = [...container.querySelectorAll('[data-action=stage]')]
+  const rows = [...container.querySelectorAll('#delays div')]
+  const close = menu(find('#timing'), find('#delays'))
+  find('#timed').onclick = close
+  let oldPlan, oldMode, oldActive
+  const counts = [0, 0, 0]
+  return (state, sim) => {
+    if (sim !== oldMode) close()
+    const times = state.stageTimes
+    if (oldPlan !== state.stages) {
+      counts.fill(0)
+      for (const i of state.stages.values()) counts[i]++
+    }
+    // Empty stages don't fire, so highlight only real interventions on playback.
+    const active = sim
+      ? times.reduce((n, time, i) => (state.time >= time && counts[i] ? i : n), -1)
+      : state.stage
+    if (oldPlan === state.stages && oldMode === sim && oldActive === active) return
+    oldPlan = state.stages
+    oldMode = sim
+    oldActive = active
+    find('#timing').hidden = sim
+    buttons.forEach((button, i) => {
+      const t = times[i] + ' s'
+      const cuts = counts[i] + ' cut' + (counts[i] === 1 ? '' : 's')
+      button.querySelector('small').textContent = cuts
+      button.querySelector('span').textContent = t
+      button.title = 'Stage ' + (i + 1) + ' · ' + cuts + ' at ' + t
+      button.setAttribute('aria-label', button.title)
+      button.setAttribute('aria-pressed', active === i)
+      button.disabled = sim
+      button.classList.toggle('elapsed', sim && i < active)
+    })
+    rows.forEach((row, i) => {
+      row.querySelector('output').textContent = state.delays[i] + ' s'
+      row.querySelector('button').disabled = state.delays[i] <= 0.25
+      row.querySelector('button:last-child').disabled = state.delays[i] >= 4
+    })
+  }
+}
+
 export function createUI(action) {
+  const checks = objectives()
+  const stages = timeline()
+  const views = find('#views')
+  if (document.body.classList.contains('building')) {
+    views.hidden = false
+    views.insertBefore(control('stress'), control('overlay'))
+  }
   setupFullscreen()
   const closeSettings = menu(find('#settings'), find('#preferences'))
   const hideSpeeds = menu(find('#rate'), find('#speeds'))
@@ -124,7 +266,13 @@ export function createUI(action) {
     button.onclick = (event) => {
       if (name === 'speed') hideSpeeds()
       if (event.detail) button.blur()
-      action(name, value === undefined ? undefined : Number(value))
+      if (name === 'view') action('view', value)
+      else if (name === 'delay')
+        action('delay', [
+          Number(value),
+          previous.delays[Number(value)] + Number(button.dataset.delta),
+        ])
+      else action(name, value === undefined ? undefined : Number(value))
     }
   }
   const inspect = inspector()
@@ -136,6 +284,7 @@ export function createUI(action) {
   return (state) => {
     const sim = state.mode === 'sim'
     if (previous.mode !== state.mode) {
+      checks.close()
       previous.mode = state.mode
       document.body.dataset.mode = state.mode
       find('#edit').hidden = sim
@@ -143,9 +292,22 @@ export function createUI(action) {
       find('#transport').hidden = !sim
       control('plan').hidden = !sim
       find('#outcome').hidden = !sim
-      find('#countLabel').textContent = sim ? 'Removed' : 'Marked'
+      find('#countLabel').textContent = sim && !stages ? 'Removed' : 'Marked'
       hideSpeeds()
       closeSettings()
+    }
+    previous.delays = state.delays
+    checks.draw(state, sim)
+    stages?.(state, sim)
+    if (previous.view !== state.view) {
+      previous.view = state.view
+      document.body.dataset.view = state.view
+      for (const button of views.querySelectorAll('[data-action=view]'))
+        button.setAttribute('aria-pressed', button.dataset.value === state.view)
+    }
+    if (previous.overlay !== state.overlay) {
+      previous.overlay = state.overlay
+      control('overlay').setAttribute('aria-pressed', state.overlay)
     }
     if (previous.goal !== state.goal) {
       previous.goal = state.goal
@@ -158,6 +320,7 @@ export function createUI(action) {
       find('#cost').textContent = cash(state.cost)
       find('#budget').textContent = '/ ' + cash(state.budget)
       find('#cost').classList.toggle('over', state.cost > state.budget)
+      find('#expert').classList.toggle('over', state.cost > state.world.level.expert)
     }
     if (previous.best !== state.best) {
       previous.best = state.best
@@ -203,7 +366,8 @@ export function createUI(action) {
         previous.success = state.success
         find('#complete').hidden = !state.success
         if (state.success)
-          find('#complete').textContent = state.cost <= state.budget ? 'On budget ✓' : 'Goal met'
+          find('#complete').textContent =
+            '★'.repeat(state.stars) + ' ' + ['', 'Complete', 'On budget', 'Expert'][state.stars]
         find('#outcome').classList.toggle('won', state.success)
       }
       if (previous.speed !== state.speed) {
@@ -223,6 +387,6 @@ export function createUI(action) {
     }
     const hideHint = sim || learned || !!state.inspect
     if (hint.hidden !== hideHint) hint.hidden = hideHint
-    inspect(state.inspect)
+    inspect(state.inspect, stages && state.stages.get(state.inspect?.id))
   }
 }

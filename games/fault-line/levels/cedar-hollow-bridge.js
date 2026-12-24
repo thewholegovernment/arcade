@@ -40,5 +40,6 @@ export const level = {
   objective: { group: 'road', elevation: 4 },
   description: 'Bring 70% of the roadway below 4 m.',
   goal: 70,
+  expert: 335,
   budget: 500,
 }

@@ -79,5 +79,6 @@ export const level = {
   description: 'Drop 75% of the railway by 10 m.',
   goal: 75,
   drop: 10,
+  expert: 1045,
   budget: 1450,
 }

@@ -1,6 +1,8 @@
 // for projected scenes. The two plates are
 // renders of the same valley and masonry through the orthographic camera.
 // All moving geometry still projects from the simulation every frame.
+import * as places from './places.js'
+import { drawBuilding } from './architecture.js'
 import { landscape, trim, weather } from './landscape.js'
 import { viewpoint } from './camera.js'
 import { drawTrestle } from './cpu-trestle.js'
@@ -120,6 +122,11 @@ function spray() {
   return { draw, emit, clear, shake }
 }
 export function cpuScene(canvas, level) {
+  const building = !!level.camera.cutaway
+  function structure(c, state, hover, scale) {
+    if (building) drawBuilding(c, state, hover, scale)
+    else drawTrestle(c, state.world.bodies, state.selected, hover, state.stress, scale)
+  }
   const custom = level.environment !== 'pine'
   const view = viewpoint(canvas, level.camera),
     effects = spray()
@@ -200,7 +207,8 @@ export function cpuScene(canvas, level) {
           terrainKey = position
           const context = terrain.getContext('2d', { alpha: false })
           context.setTransform(scale, 0, 0, -scale * cos, x, origin + 8)
-          landscape(context, level)
+          if (building) places.landscape(context, level)
+          else landscape(context, level)
         }
         bg.resetTransform()
         bg.drawImage(terrain, 0, y - origin - 8)
@@ -220,9 +228,14 @@ export function cpuScene(canvas, level) {
         plate(panorama, 82, width)
       }
       bg.setTransform(scale, 0, 0, -scale * cos, x, y)
-      if (custom && state.mode === 'plan' && (level.objective.elevation != null || level.drop)) {
+      if (
+        custom &&
+        !building &&
+        state.mode === 'plan' &&
+        (level.objective?.elevation != null || level.drop)
+      ) {
         const elevation =
-          level.objective.elevation ?? level.members.find((b) => b.kind === 'deck')?.y - level.drop
+          level.objective?.elevation ?? level.members.find((b) => b.kind === 'deck')?.y - level.drop
         bg.save()
         bg.setLineDash([0.42, 0.31])
         bg.strokeStyle = '#fff8d8d9'
@@ -233,16 +246,45 @@ export function cpuScene(canvas, level) {
         bg.stroke()
         bg.restore()
       }
-      if (state.mode === 'plan') drawTrestle(bg, world.bodies, selected, hover, stress, scale)
+      if (state.mode === 'plan') structure(bg, state, hover, scale)
     }
     c.resetTransform()
     c.drawImage(layer, 0, 0)
     c.setTransform(scale, 0, 0, -scale * cos, x, y)
-    if (custom) weather(c, level, ambient)
+    if (building) places.weather(c, level, ambient)
+    else if (custom) weather(c, level, ambient)
     else atmosphere(c, ambient)
-    if (state.mode === 'sim') drawTrestle(c, world.bodies, selected, hover, stress, scale)
-    if (custom) trim(c, world.bodies, stress)
+    if (state.mode === 'sim') structure(c, state, hover, scale)
+    if (building) {
+      if (state.overlay) guides(c, state, scale)
+    } else if (custom) trim(c, world.bodies, stress)
     effects.draw(c, time)
   }
   return { view, draw, effects }
+}
+
+function guides(c, state, scale) {
+  const level = state.world.level
+  c.save()
+  function guide(x, y, u, v, failed = false) {
+    c.beginPath()
+    c.moveTo(x, y)
+    c.lineTo(u, v)
+    c.setLineDash([0.5, 0.28])
+    c.lineWidth = 3 / scale
+    c.strokeStyle = '#2a231866'
+    c.stroke()
+    c.lineWidth = 1.65 / scale
+    c.strokeStyle = failed ? '#ff3520' : '#fff2ae'
+    c.stroke()
+  }
+  for (const [i, rule] of level.conditions.entries()) {
+    if (rule.elevation != null)
+      guide(-level.camera.width * 0.4, rule.elevation, level.camera.width * 0.4, rule.elevation)
+    if (rule.type === 'contain') {
+      for (const x of [rule.left, rule.right])
+        guide(x, 0, x, level.camera.height, state.checks[i]?.side === (x < 0 ? 'west' : 'east'))
+    }
+  }
+  c.restore()
 }

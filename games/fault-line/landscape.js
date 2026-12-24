@@ -1,6 +1,6 @@
 // World-space orthographic scenery. The terrain profile is the physics cut
 // at z=0. Distant ridges and foreground trees are outside the cutting plane.
-function paint(c) {
+export function paint(c) {
   function poly(color, ...p) {
     c.fillStyle = color
     c.beginPath()
