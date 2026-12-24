@@ -14,9 +14,13 @@ function software() {
 }
 export async function rendering(canvas, level) {
   const requested = new URLSearchParams(location.search).get('render')
-  if (requested === 'cpu' || (requested !== 'webgl' && software())) {
+  if (
+    level.environment !== 'pine' ||
+    requested === 'cpu' ||
+    (requested !== 'webgl' && software())
+  ) {
     const { cpuScene } = await import('./cpu.js')
-    return cpuScene(canvas)
+    return cpuScene(canvas, level)
   }
   const renderer = new T.WebGLRenderer({
     canvas,
@@ -37,7 +41,7 @@ export async function rendering(canvas, level) {
   sun.shadow.mapSize.set(1024, 1024)
   sun.shadow.bias = -0.0005
   sun.shadow.normalBias = 0.035
-  const view = viewpoint(canvas)
+  const view = viewpoint(canvas, level.camera)
   const valley = createValley(scene, level)
   const trestle = createTrestle(scene, level)
   const effects = particles(scene)

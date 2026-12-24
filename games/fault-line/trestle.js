@@ -192,11 +192,11 @@ function beam() {
 }
 
 export function stressColor(b, color) {
-  const u = Math.min(1, b.util || 0)
-  color.copy(tint(0xe1e6d4))
-  if (u > 0.8) color.copy(tint(0xe31f21))
-  else if (b.axial)
-    color.lerp(tint(b.axial > 0 ? 0x1584eb : 0xff8111), Math.min(1, u / 0.43) ** 0.72)
+  const u = Math.min(1, b.memberUtil || 0)
+  color
+    .copy(tint(0xe1e6d4))
+    .lerp(tint(b.memberAxial > 0 ? 0x0871df : 0xef6905), Math.min(1, u / 0.82) ** 0.67)
+  if (u > 0.82) color.lerp(tint(0xe31f21), (u - 0.82) / 0.18)
 }
 
 // Stream combined world transforms directly into a few instance buffers.
@@ -569,7 +569,15 @@ export function createTrestle(scene, level) {
     false,
   )
   badge.renderOrder = 2
-  const batches = [...Object.values(groups), hatch, badge]
+  const warning = batch(
+    scene,
+    new T.RingGeometry(0.27, 0.45, 20),
+    new T.MeshBasicMaterial({ depthTest: false }),
+    count * 2,
+    false,
+  )
+  warning.renderOrder = 3
+  const batches = [...Object.values(groups), hatch, badge, warning]
   masonry(scene, level, prism)
   const cache = []
   const diagnostic = new T.Color()
@@ -586,7 +594,7 @@ export function createTrestle(scene, level) {
           4 * (b.id === hover) +
           8 * !!b.broken +
           16 * (b.breakSide || 0)
-      const load = stress ? (b.axial > 0 ? 1 : -1) * (1 + b.util) : 0
+      const load = stress ? (b.memberAxial > 0 ? 1 : -1) * (1 + b.memberUtil + b.connection) : 0
       if (
         last[i] === b.x &&
         last[i + 1] === b.y &&
@@ -626,6 +634,22 @@ export function createTrestle(scene, level) {
         stressColor(b, diagnostic)
         override = diagnostic
       }
+      if (stress)
+        for (const e of b.ends)
+          if (e.connection >= 0.8)
+            instance(
+              warning,
+              b.x + c * e.x - s * e.y,
+              b.y + s * e.x + c * e.y,
+              record.z + 0.1,
+              1,
+              1,
+              1,
+              1,
+              0,
+              tint(e.connection >= 1 ? 0xd60039 : 0xf43685),
+              1,
+            )
       const offset = (id % 19) * 0.00065
       for (const p of record.parts) {
         const lit = p.active && override

@@ -150,7 +150,10 @@ export function stress(b, world) {
   b.util = 0
   b.axial = 0
   b.bend = 0
+  b.shearUtil = b.connection = b.memberUtil = b.memberAxial = 0
+  b.governing = 'Unloaded'
   for (const e of b.ends) {
+    e.connection = 0
     if (!e.alive || !e.n.active) continue
     const axial = ((e.fx * b.c + e.fy * b.s) * e.side) / h
     const shear = Math.abs(e.fy * b.c - e.fx * b.s) / h
@@ -159,7 +162,27 @@ export function stress(b, world) {
     const bolt = Math.hypot(axial, shear) / b.bolt
     // Combined normal stress, transverse shear, or bolt pull-out.
     const util = (e.util = Math.max(Math.abs(load) + bending, shear / b.shear, bolt))
+    // Diagnostics only. Keep member colour independent of a limiting joint.
+    e.connection = bolt
+    b.connection = Math.max(b.connection, bolt)
+    b.shearUtil = Math.max(b.shearUtil, shear / b.shear)
+    const normal = Math.abs(load) + bending
+    const member = Math.max(normal, shear / b.shear)
+    if (member > b.memberUtil) {
+      b.memberUtil = member
+      b.memberAxial = load
+    }
     if (util > b.util) {
+      b.governing =
+        bolt >= util
+          ? 'Connection'
+          : shear / b.shear >= util
+            ? 'Shear'
+            : bending > Math.abs(load)
+              ? 'Bending'
+              : load < 0
+                ? 'Compression'
+                : 'Tension'
       b.util = util
       b.axial = load
       b.bend = bending

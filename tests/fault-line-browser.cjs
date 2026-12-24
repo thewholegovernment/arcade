@@ -170,6 +170,9 @@ async function run() {
     await mobile(b, 844, 390)
     await mobile(b, 390, 844)
     await desktop(b)
+    const campaign = require('./fault-line-campaign.cjs')
+    await campaign(b, 1366, 768, false)
+    await campaign(b, 844, 390, true)
   } finally {
     await b.close()
   }

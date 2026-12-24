@@ -64,6 +64,7 @@ function inspector() {
     load = find('#load'),
     bend = find('#bending'),
     usage = find('#usage'),
+    diagnostic = find('#diagnostic'),
     bar = find('#bar i')
   let id, used, direction, bending, broken, marked
   return (member) => {
@@ -83,6 +84,14 @@ function inspector() {
       panel.classList.toggle('broken', !!broken)
       used = direction = bending = null
     }
+    const text =
+      'Shear ' +
+      Math.round(100 * member.shear) +
+      '%   ·   Joint ' +
+      Math.round(100 * member.connection) +
+      '%   ·   Governs — ' +
+      member.governing
+    if (diagnostic.textContent !== text) diagnostic.textContent = text
     const value = Math.round(member.util * 100)
     if (used !== value) {
       used = value
@@ -140,7 +149,7 @@ export function createUI(action) {
     }
     if (previous.goal !== state.goal) {
       previous.goal = state.goal
-      find('#goal').textContent = state.goal + '%'
+      if (find('#goal')) find('#goal').textContent = state.goal + '%'
       progressFill.parentNode.style.setProperty('--goal', state.goal + '%')
     }
     if (previous.budget !== state.budget || previous.cost !== state.cost) {

@@ -5,14 +5,14 @@ const elevation = 0.21,
   sin = Math.sin(elevation),
   cos = Math.cos(elevation)
 const clamp = (x, a, b) => Math.min(b, Math.max(a, x))
-export function viewpoint(canvas) {
+export function viewpoint(canvas, { y: center = 12, width = 96, height = 30.8 } = {}) {
   const camera = new T.OrthographicCamera(-1, 1, 1, -1, 0.1, 600)
   let w,
     h,
     base,
     scale,
     x = 0,
-    y = 12,
+    y = center,
     zoom = 1,
     tx = x,
     ty = y,
@@ -22,20 +22,23 @@ export function viewpoint(canvas) {
     h = canvas.clientHeight
     const narrow = w < 650 && h > w
     const pad = narrow ? 0 : h < 501 ? 142 : h < 600 ? 128 : 194
-    base = Math.min(w / (narrow ? 86 : 96), Math.max(3, (h - pad) / 30.8))
+    base = Math.min(
+      w / (narrow ? Math.max(width - 10, width * 0.88) : width),
+      Math.max(3, (h - pad) / height),
+    )
     scale = base * zoom
   }
   resize()
   function limit() {
     tz = clamp(tz, 1, 8)
-    const across = Math.max(0, 49 - w / (2 * base * tz))
+    const across = Math.max(0, width / 2 + 1 - w / (2 * base * tz))
     tx = clamp(tx, -across, across)
-    const room = Math.min(16, (tz - 1) * 21)
-    ty = clamp(ty, 12 - room, 12 + room)
+    const room = Math.min(height / 2 + 0.6, (tz - 1) * 21)
+    ty = clamp(ty, center - room, center + room)
   }
   function home() {
     tx = 0
-    ty = 12
+    ty = center
     tz = 1
   }
   function magnify(factor, sx = w / 2, sy = h / 2) {
@@ -69,7 +72,7 @@ export function viewpoint(canvas) {
     let best = -1,
       cost = Infinity
     for (const b of bodies) {
-      if (b.removed) continue
+      if (b.removed || b.locked) continue
       const dx = scale * Math.cos(b.a) * b.length,
         dy = -scale * Math.sin(b.a) * b.length * cos
       const px = sx - w / 2 - scale * (b.x - x)

@@ -28,7 +28,7 @@ export function experiment(level, best = null) {
     inspect: null,
   }
   function edits(name, id) {
-    if (state.mode !== 'plan') return
+    if (state.mode !== 'plan' || (name === 'mark' && level.members[id]?.locked)) return
     if (name === 'undo' && cursor > 0) cursor--
     if (name === 'redo' && cursor < history.length - 1) cursor++
     if (name === 'mark' || (name === 'clear' && state.count)) {
@@ -64,6 +64,9 @@ export function experiment(level, best = null) {
     part.util = b.util
     part.axial = b.axial
     part.bend = b.bend
+    part.shear = b.shearUtil
+    part.connection = b.connection
+    part.governing = b.governing
     part.broken = b.broken
     part.selected = state.selected.has(id)
   }

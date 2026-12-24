@@ -126,7 +126,7 @@ function bake(b) {
 const palette = new Map()
 const scratch = new Color()
 function diagnostic(b) {
-  const key = b.util > 0.8 ? 500 : Math.round(b.util * 100) + 101 * Math.sign(b.axial)
+  const key = Math.round(Math.min(1, b.memberUtil) * 100) + 101 * Math.sign(b.memberAxial)
   if (!palette.has(key)) {
     stressColor(b, scratch)
     palette.set(key, scratch.getStyle())
@@ -181,7 +181,7 @@ export function drawTrestle(ctx, bodies, selected, hover, stress, scale) {
     height = ctx.canvas.height
   ctx.save()
   for (const b of bodies) {
-    if (b.removed) continue
+    if (b.removed || b.reservoir) continue
     const id = b.id
     const pad = scale * (b.length * 0.5 + 1.5)
     const x = t.e + b.x * t.a,
@@ -223,6 +223,23 @@ export function drawTrestle(ctx, bodies, selected, hover, stress, scale) {
       }
     }
   ctx.setTransform(t)
+  if (stress)
+    for (const b of bodies)
+      if (!b.removed)
+        for (const e of b.ends)
+          if (e.connection >= 0.8) {
+            ctx.strokeStyle = e.connection >= 1 ? '#d60039' : '#f43685'
+            ctx.lineWidth = Math.max(1.5 / scale, 0.18)
+            ctx.beginPath()
+            ctx.arc(
+              b.x + b.c * e.x - b.s * e.y,
+              b.y + b.s * e.x + b.c * e.y - pitch * frontZ(b),
+              Math.max(3 / scale, 0.36),
+              0,
+              Math.PI * 2,
+            )
+            ctx.stroke()
+          }
   for (const layer of layers)
     for (const b of layer)
       if (selected.has(b.id)) {

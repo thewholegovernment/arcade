@@ -8,7 +8,7 @@ export function mixer(state) {
   function levels() {
     if (!ctx) return
     const active = !document.hidden
-    bed.gain.setTargetAtTime(active && state.ambient ? 0.45 : 0, ctx.currentTime, 0.08)
+    bed.gain.setTargetAtTime(active && state.ambient ? 0.04 : 0, ctx.currentTime, 0.08)
     fx.gain.setTargetAtTime(active && state.fx ? 0.65 : 0, ctx.currentTime, 0.02)
   }
   function unlock() {
@@ -33,7 +33,11 @@ export function mixer(state) {
             loop = ctx.createBufferSource()
             loop.buffer = buffer
             loop.loop = true
-            loop.connect(bed)
+            loop.playbackRate.value = 0.76
+            const distance = ctx.createBiquadFilter()
+            distance.type = 'lowpass'
+            distance.frequency.value = 550
+            loop.connect(distance).connect(bed)
             loop.start()
           } else buffers[name] = buffer
         })
@@ -49,7 +53,7 @@ export function mixer(state) {
       volume = ctx.createGain()
     voice.buffer = buffers[name]
     voice.playbackRate.value = rate
-    volume.gain.value = Math.min(0.65, power * 0.4)
+    volume.gain.value = Math.min(0.65, power * (name === 'splash' ? 0.13 : 0.4))
     voice.connect(volume).connect(fx)
     voice.start()
   }

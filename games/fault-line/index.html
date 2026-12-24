@@ -102,11 +102,18 @@
         <span id="progress">0%</span><span id="complete" hidden role="status">Goal met</span>
       </div>
       <div id="legend" class="panel" hidden aria-label="Stress colors">
-        <span>Low</span><span>Tension</span><span>Compression</span><span>Critical</span>
+        <span>Joint</span><span>Tension</span><span>Compression</span><span>Critical</span>
       </div>
     </header>
 
     <nav class="system panel" aria-label="Game settings">
+      <a id="previous" aria-label="Previous level" title="Previous level">‹</a>
+      <a id="levels" href="?levels" title="Choose a site"
+        ><svg viewBox="0 0 24 24">
+          <path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z" /></svg
+        ><span>Levels</span></a
+      >
+      <a id="next" aria-label="Next level" title="Next level">›</a>
       <button
         id="settings"
         title="Settings"
@@ -121,9 +128,12 @@
       </button>
       <section id="preferences" class="panel" hidden>
         <h2>Settings</h2>
+        <a id="restart">↻ Restart level</a>
         <button data-action="fx" aria-pressed="true">Sound effects</button>
         <button data-action="ambient" aria-pressed="true">Ambience</button>
-        <p>Mark bridge members to remove, then run the simulation. Try to stay within budget.</p>
+        <p>
+          Mark structural members to remove, then run the simulation. Try to stay within budget.
+        </p>
         <p>Hover or press and hold to inspect. Drag to pan. Pinch or scroll to zoom.</p>
         <a class="credits" href="sounds/credits.txt" target="_blank" rel="noopener"
           >Sound credits</a
@@ -151,6 +161,7 @@
         <svg><use href="#cursor" /></svg><span id="verb">Tap</span> a member to mark it for removal
       </p>
       <section class="panel" id="inspector" hidden aria-label="Member inspection">
+        <output id="diagnostic" class="panel"></output>
         <div id="part">
           <svg><use href="#beam" /></svg>
           <div><b id="partName"></b><span id="partDetail"></span></div>
@@ -244,6 +255,6 @@
         </div>
       </div>
     </footer>
-    <script type="module" src="game.js"></script>
+    <script type="module" src="campaign.js"></script>
   </body>
 </html>

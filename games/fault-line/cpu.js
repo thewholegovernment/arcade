@@ -1,6 +1,7 @@
-// For devices without a hardware WebGL context. The two plates are
+// for projected scenes. The two plates are
 // renders of the same valley and masonry through the orthographic camera.
 // All moving geometry still projects from the simulation every frame.
+import { landscape, trim, weather } from './landscape.js'
 import { viewpoint } from './camera.js'
 import { drawTrestle } from './cpu-trestle.js'
 import { tuning } from './materials.js'
@@ -118,16 +119,20 @@ function spray() {
   }
   return { draw, emit, clear, shake }
 }
-export function cpuScene(canvas) {
-  const view = viewpoint(canvas),
+export function cpuScene(canvas, level) {
+  const custom = level.environment !== 'pine'
+  const view = viewpoint(canvas, level.camera),
     effects = spray()
   const c = canvas.getContext('2d', { alpha: false }),
     cam = view.camera
-  const panorama = load('panorama.webp'),
-    beyond = load('beyond.webp')
+  const panorama = custom ? {} : load('panorama.webp'),
+    beyond = custom ? {} : load('beyond.webp')
   const layer = document.createElement('canvas')
   const bg = layer.getContext('2d', { alpha: false })
   let backdrop = ''
+  // Reuse the terrain during hover, marking and small impact shakes.
+  const terrain = custom ? document.createElement('canvas') : null
+  let terrainKey = ''
   function plate(image, height, width) {
     if (!image.naturalWidth) return
     const top = -height / 2
@@ -162,6 +167,11 @@ export function cpuScene(canvas) {
     backdrop = ''
     layer.width = canvas.width
     layer.height = canvas.height
+    if (custom) {
+      terrain.width = canvas.width
+      terrain.height = canvas.height + 16
+      terrainKey = ''
+    }
     view.resize()
   }
   resize()
@@ -169,7 +179,8 @@ export function cpuScene(canvas) {
   function draw(state, dt, hover, dirty) {
     const { world, selected, stress, time } = state
     if (!quiet) ambient += dt
-    const scale = dpr * view.update(dt, quiet ? 0 : effects.shake(time))
+    const shake = quiet ? 0 : effects.shake(time)
+    const scale = dpr * view.update(dt, shake)
     const x = canvas.width / 2 - scale * cam.position.x
     const y = canvas.height / 2 + scale * cos * (cam.position.y - 250 * sin)
     const key = [
@@ -182,27 +193,55 @@ export function cpuScene(canvas) {
     ].join(',')
     if (key !== backdrop || (dirty && state.mode === 'plan')) {
       backdrop = key
-      bg.setTransform(scale, 0, 0, scale, x, y - 12 * cos * scale)
-      const width = canvas.width / scale,
-        height = canvas.height / scale
-      if (height > 196 || !panorama.naturalWidth) {
-        bg.fillStyle = '#a8dce6'
-        bg.fillRect(-width, -height, 2 * width, 2 * height)
+      if (custom) {
+        const origin = y - scale * cos * shake
+        const position = [scale.toFixed(5), x.toFixed(2), origin.toFixed(2)].join()
+        if (terrainKey !== position) {
+          terrainKey = position
+          const context = terrain.getContext('2d', { alpha: false })
+          context.setTransform(scale, 0, 0, -scale * cos, x, origin + 8)
+          landscape(context, level)
+        }
+        bg.resetTransform()
+        bg.drawImage(terrain, 0, y - origin - 8)
+      } else {
+        bg.setTransform(scale, 0, 0, scale, x, y - 12 * cos * scale)
+        const width = canvas.width / scale,
+          height = canvas.height / scale
+        if (height > 196 || !panorama.naturalWidth) {
+          bg.fillStyle = '#a8dce6'
+          bg.fillRect(-width, -height, 2 * width, 2 * height)
+        }
+        if (
+          height / 2 + Math.abs((y - canvas.height / 2) / scale - 12 * cos) > 40 ||
+          !panorama.naturalWidth
+        )
+          plate(beyond, 228, width)
+        plate(panorama, 82, width)
       }
-      if (
-        height / 2 + Math.abs((y - canvas.height / 2) / scale - 12 * cos) > 40 ||
-        !panorama.naturalWidth
-      )
-        plate(beyond, 228, width)
-      plate(panorama, 82, width)
       bg.setTransform(scale, 0, 0, -scale * cos, x, y)
+      if (custom && state.mode === 'plan' && (level.objective.elevation != null || level.drop)) {
+        const elevation =
+          level.objective.elevation ?? level.members.find((b) => b.kind === 'deck')?.y - level.drop
+        bg.save()
+        bg.setLineDash([0.42, 0.31])
+        bg.strokeStyle = '#fff8d8d9'
+        bg.lineWidth = 1.7 / scale
+        bg.beginPath()
+        bg.moveTo(-level.camera.width * 0.39, elevation)
+        bg.lineTo(level.camera.width * 0.39, elevation)
+        bg.stroke()
+        bg.restore()
+      }
       if (state.mode === 'plan') drawTrestle(bg, world.bodies, selected, hover, stress, scale)
     }
     c.resetTransform()
     c.drawImage(layer, 0, 0)
     c.setTransform(scale, 0, 0, -scale * cos, x, y)
-    atmosphere(c, ambient)
+    if (custom) weather(c, level, ambient)
+    else atmosphere(c, ambient)
     if (state.mode === 'sim') drawTrestle(c, world.bodies, selected, hover, stress, scale)
+    if (custom) trim(c, world.bodies, stress)
     effects.draw(c, time)
   }
   return { view, draw, effects }
