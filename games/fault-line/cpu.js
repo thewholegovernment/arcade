@@ -4,7 +4,7 @@
 import * as places from './places.js'
 import { drawBuilding } from './architecture.js'
 import { landscape, trim, weather } from './landscape.js'
-import { viewpoint } from './camera.js'
+import { viewpoint, framing } from './camera.js'
 import { drawTrestle } from './cpu-trestle.js'
 import { tuning } from './materials.js'
 
@@ -128,7 +128,7 @@ export function cpuScene(canvas, level) {
     else drawTrestle(c, state.world.bodies, state.selected, hover, state.stress, scale)
   }
   const custom = level.environment !== 'pine'
-  const view = viewpoint(canvas, level.camera),
+  const view = viewpoint(canvas, framing(level)),
     effects = spray()
   const c = canvas.getContext('2d', { alpha: false }),
     cam = view.camera
@@ -181,7 +181,7 @@ export function cpuScene(canvas, level) {
       terrainKey = ''
     }
     view.resize()
-    if (building) guideRight = w > h ? document.querySelector('.camera').getBoundingClientRect().left - 6 : w - 8
+    if (building) guideRight = w - 8
   }
   resize()
   addEventListener('resize', resize)
@@ -270,12 +270,13 @@ function guides(c, state, scale, dpr, guideRight) {
   c.save()
   // Project into CSS pixels so strokes and type stay legible at every zoom.
   const matrix = c.getTransform()
-  const X = x => (matrix.e + x * scale) / dpr
-  const Y = y => (matrix.f + y * matrix.d) / dpr
+  const X = (x) => (matrix.e + x * scale) / dpr
+  const Y = (y) => (matrix.f + y * matrix.d) / dpr
   const width = c.canvas.width / dpr
   const height = c.canvas.height / dpr
   const small = height < 550 || width < 850
-  const amber = '#ffbf35', red = '#ff5247'
+  const amber = '#ffbf35',
+    red = '#ff5247'
   c.setTransform(dpr, 0, 0, dpr, 0, 0)
   c.font = 'bold ' + (small ? 10 : 12) + 'px system-ui'
   c.textBaseline = 'middle'
@@ -309,19 +310,30 @@ function guides(c, state, scale, dpr, guideRight) {
       const y = Y(rule.elevation)
       const right = Math.min(guideRight, X(level.camera.width * 0.5))
       guide(Math.max(8, X(-level.camera.width * 0.5)), y, right, y, amber)
-      const text = rule.type === 'height' ? 'Max ' + rule.elevation + ' m' :
-        rule.percent + '% below ' + rule.elevation + ' m'
+      const text =
+        rule.type === 'height'
+          ? 'Max ' + rule.elevation + ' m'
+          : rule.percent + '% below ' + rule.elevation + ' m'
       label(text, right, y + 3, amber, true)
     }
     if (rule.type === 'contain') {
-      for (const [edge, side] of [[rule.left, 'west'], [rule.right, 'east']]) {
+      for (const [edge, side] of [
+        [rule.left, 'west'],
+        [rule.right, 'east'],
+      ]) {
         const x = X(edge)
         if (x < 0 || x > width) continue
         const failed = state.checks[i]?.side === side
         const top = Math.max(small ? 65 : 100, Y(level.camera.height))
         if (Y(0) < top) continue
         guide(x, Y(0), x, top, red, failed)
-        label(failed ? 'Breach' : 'Lot line', x + (side === 'west' ? -3 : 3), top, red, side === 'west')
+        label(
+          failed ? 'Breach' : 'Lot line',
+          x + (side === 'west' ? -3 : 3),
+          top,
+          red,
+          side === 'west',
+        )
       }
     }
   }

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { levels } from '../games/fault-line/levels/index.js'
 import { experiment } from '../games/fault-line/experiment.js'
 import { progress } from '../games/fault-line/objective.js'
-import { viewpoint } from '../games/fault-line/camera.js'
+import { viewpoint, framing } from '../games/fault-line/camera.js'
 import { frontZ } from '../games/fault-line/trestle.js'
 import { complete, record } from '../games/fault-line/progress.js'
 
@@ -93,24 +93,36 @@ for (const [i, level] of levels.entries()) {
     assert.equal(baseline.tick, 0)
   })
   test(level.name + ' · framing and picking on phone and desktop', () => {
-    for (const [clientWidth, clientHeight] of [
+    for (const [clientWidth, viewportHeight] of [
+      [360, 600],
+      [360, 720],
+      [390, 700],
+      [412, 800],
+      [568, 320],
+      [667, 375],
       [844, 390],
       [1366, 768],
       [390, 844],
     ]) {
-      const view = viewpoint({ clientWidth, clientHeight }, level.camera)
+      // Match the canvas between the bars. Its origin excludes the toolbar already.
+      const clientHeight = viewportHeight - (viewportHeight < 600 ? 44 : 90)
+      const frame = framing(level)
+      const view = viewpoint({ clientWidth, clientHeight }, frame)
       const scale = view.update(1)
       for (const n of level.nodes) {
-        assert.ok(Math.abs(n.x) * scale < clientWidth / 2)
-        assert.ok(Math.abs(n.y - level.camera.y) * scale < clientHeight / 2 - 50)
+        assert.ok(Math.abs(n.x) * scale < clientWidth / 2 - 7)
+        assert.ok(
+          (Math.abs(n.y - frame.y) * Math.cos(0.21) + 1.8 * Math.sin(0.21)) * scale <
+            clientHeight / 2 - 8,
+        )
       }
       for (const b of level.members.filter((m) => !m.locked)) {
-        const reachable = [0, 0.2, -0.2, 0.33, -0.33].some((k) => {
+        const reachable = [0, 0.2, -0.2, 0.33, -0.33, 0.42, -0.42].some((k) => {
           const x = clientWidth / 2 + scale * (b.x + k * b.length * Math.cos(b.a))
           const y =
             clientHeight / 2 -
             scale *
-              ((b.y + k * b.length * Math.sin(b.a) - level.camera.y) * Math.cos(0.21) -
+              ((b.y + k * b.length * Math.sin(b.a) - frame.y) * Math.cos(0.21) -
                 frontZ(b) * Math.sin(0.21))
           return view.pick(level.members, x, y, true) === b.id
         })

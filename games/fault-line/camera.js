@@ -5,6 +5,22 @@ const elevation = 0.21,
   sin = Math.sin(elevation),
   cos = Math.cos(elevation)
 const clamp = (x, a, b) => Math.min(b, Math.max(a, x))
+// Physical extents plus clearance for decorative rooflines and end hardware.
+// The canvas already excludes the HUD and device safe areas.
+export function framing(level) {
+  const { nodes, foundations, camera } = level
+  const edge = Math.max(
+    ...nodes.map((n) => Math.abs(n.x)),
+    ...foundations.map((f) => Math.abs(f.x) + f.width / 2),
+  )
+  const bottom = Math.min(...foundations.map((f) => f.y - f.height / 2))
+  const top =
+    Math.max(...nodes.map((n) => n.y)) +
+    ({ farm: 8.5, autumn: 2.3, manor: 1, city: 1.5 }[level.environment] ?? 0.8)
+  const halfWidth = Math.max(edge + 0.9, level.environment === 'farm' ? 7 : 0)
+  return { ...camera, y: (top + bottom) / 2, width: 2 * halfWidth, height: top - bottom + 1 }
+}
+
 export function viewpoint(
   canvas,
   { y: center = 12, width = 96, height = 30.8, cutaway = false } = {},
@@ -23,12 +39,7 @@ export function viewpoint(
   function resize() {
     w = canvas.clientWidth
     h = canvas.clientHeight
-    const narrow = w < 650 && h > w
-    const pad = narrow ? 0 : h < 501 ? 142 : h < 600 ? 128 : 194
-    base = Math.min(
-      w / (narrow ? Math.max(width - 10, width * 0.88) : width),
-      Math.max(3, (h - pad) / height),
-    )
+    base = Math.min((w - 14) / width, (h - 16) / height)
     scale = base * zoom
   }
   resize()

@@ -24,6 +24,7 @@ export async function play(level) {
   const { view, effects } = scene
   const game = experiment(level, record(level).cost ?? null)
   const { state } = game
+  state.overlay = false
   for (const key of ['fx', 'ambient'])
     state[key] = (read('fault' + key) ?? read('arcadeAudio')) !== 'off'
   const audio = mixer(state)
@@ -84,7 +85,7 @@ export async function play(level) {
         if (id === hover) return
         hover = id
       } else {
-        inspected = id
+        inspected = name === 'tap' && value.touch && !level.members[id]?.locked ? -1 : id
         if (id >= 0 && name === 'tap' && !sim && !level.members[id].locked) {
           game.edits('mark', id)
           audio.play('timber', 0.44, state.selected.has(id) ? 1.3 : 1)

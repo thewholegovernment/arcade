@@ -1,7 +1,7 @@
 import * as T from './vendor/three.module.js'
 import { createTrestle } from './trestle.js'
 import { createValley } from './valley.js'
-import { viewpoint } from './camera.js'
+import { viewpoint, framing } from './camera.js'
 import { particles } from './particles.js'
 
 function software() {
@@ -41,7 +41,7 @@ export async function rendering(canvas, level) {
   sun.shadow.mapSize.set(1024, 1024)
   sun.shadow.bias = -0.0005
   sun.shadow.normalBias = 0.035
-  const view = viewpoint(canvas, level.camera)
+  const view = viewpoint(canvas, framing(level))
   const valley = createValley(scene, level)
   const trestle = createTrestle(scene, level)
   const effects = particles(scene)

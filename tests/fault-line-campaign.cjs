@@ -3,7 +3,7 @@ const assert = require('node:assert/strict')
 const fs = require('node:fs')
 const { levels } = require('../games/fault-line/levels/index.js')
 const { frontZ } = require('../games/fault-line/trestle.js')
-const { viewpoint } = require('../games/fault-line/camera.js')
+const { viewpoint, framing } = require('../games/fault-line/camera.js')
 const routes = [
   [14, 15, 52, 53, 150, 155],
   [0, 6],
@@ -59,6 +59,13 @@ async function play(browser, width, height, touch) {
     await next(1)
     await capture(i)
     async function press(selector) {
+      if (selector.startsWith('[data-action=stage]') && !(await p.isVisible('#sequence')))
+        await press('#stages')
+      if (
+        (selector.includes('action=view') || selector.includes('action=stress')) &&
+        !(await p.isVisible('#views'))
+      )
+        await press('#viewMenu')
       const { x, y, width, height } = await p.locator(selector).boundingBox()
       if (touch) await p.touchscreen.tap(x + width / 2, y + height / 2)
       else await p.mouse.click(x + width / 2, y + height / 2)
@@ -67,9 +74,11 @@ async function play(browser, width, height, touch) {
     if (l.conditions) {
       await press('[data-action=view][data-value=structure]')
       await capture(i + '-frame')
+      await press('#goals')
       await press('[data-action=overlay]')
-      assert.equal(await p.getAttribute('[data-action=overlay]', 'aria-pressed'), 'false')
+      assert.equal(await p.getAttribute('[data-action=overlay]', 'aria-pressed'), 'true')
       await press('[data-action=overlay]')
+      await press('#goals')
       await press('[data-action=stress]')
       assert.equal(await p.getAttribute('[data-action=stress]', 'aria-pressed'), 'true')
       await capture(i + '-stress')
@@ -88,15 +97,18 @@ async function play(browser, width, height, touch) {
         Buffer.from(data.split(',')[1], 'base64'),
       )
     }
-    const scale = viewpoint({ clientWidth: width, clientHeight: height }, l.camera).update(1)
+    const box = await p.locator('#scene').boundingBox()
+    const frame = framing(l)
+    const scale = viewpoint({ clientWidth: box.width, clientHeight: box.height }, frame).update(1)
     async function mark(id) {
       const b = l.members[id],
         d = b.kind === 'brace' ? 0.21 : 0
       const x = width / 2 + scale * (b.x + d * b.length * Math.cos(b.a)),
         y =
-          height / 2 -
+          box.y +
+          box.height / 2 -
           scale *
-            ((b.y + d * b.length * Math.sin(b.a) - l.camera.y) * Math.cos(0.21) -
+            ((b.y + d * b.length * Math.sin(b.a) - frame.y) * Math.cos(0.21) -
               frontZ(b) * Math.sin(0.21))
       if (touch) await p.touchscreen.tap(x, y)
       else await p.mouse.click(x, y)

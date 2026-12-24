@@ -123,45 +123,6 @@ svg {
   stroke-linejoin: round;
   pointer-events: none;
 }
-.panel {
-  background: var(--cream);
-  border-radius: 15px;
-  box-shadow:
-    0 2px 0 #b4af97,
-    0 5px 12px #172f3733,
-    0 0 0 1px #1b343313;
-}
-.brief,
-.camera,
-.system,
-#ledger,
-.actions,
-#dock,
-#edit,
-#transport,
-#inspector,
-#part,
-#hint,
-#legend,
-#outcome {
-  display: flex;
-  align-items: center;
-}
-.brief,
-.camera,
-.system,
-footer {
-  position: fixed;
-}
-.brief:has(#goals[aria-expanded='true']) {
-  z-index: 4;
-}
-.brief {
-  top: var(--top);
-  left: var(--left);
-  padding: 11px 21px 11px 12px;
-  gap: 17px;
-}
 .brand {
   display: block;
   padding: 6px;
@@ -173,1097 +134,6 @@ footer {
   fill: var(--ink);
   stroke: none;
   stroke-linejoin: miter;
-}
-.spec {
-  padding-left: 18px;
-  border-left: 1px solid #d2d7ca;
-}
-h1 {
-  font-size: 18px;
-  letter-spacing: -0.025em;
-  line-height: 1.25;
-}
-.objective {
-  color: var(--soft);
-  font-size: 13px;
-  font-weight: 500;
-  margin-top: 1px;
-}
-.objective b {
-  color: var(--ink);
-}
-#outcome {
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  margin: -6px 16px 0;
-  padding: 6px 0 11px;
-  width: calc(100% - 32px);
-  gap: 9px;
-}
-[data-mode='sim'] .brief {
-  padding-bottom: 37px;
-}
-#progressTrack {
-  position: relative;
-  flex: 1;
-  height: 8px;
-  border-radius: 6px;
-  background: #dedfd0;
-}
-#progressTrack::after {
-  content: '';
-  position: absolute;
-  top: -3px;
-  bottom: -3px;
-  width: 2px;
-  border-radius: 2px;
-  left: var(--goal);
-  background: var(--ink);
-}
-#progressFill {
-  height: 100%;
-  border-radius: 6px;
-  background: var(--sun);
-}
-.won #progressFill {
-  background: #53a379;
-}
-#progress {
-  font-size: 13px;
-  font-weight: 700;
-}
-#complete {
-  font-size: 12px;
-  line-height: 18px;
-  letter-spacing: 0.02em;
-  font-weight: 700;
-  color: #fff;
-  background: #25694c;
-  border-radius: 5px;
-  padding: 0 8px;
-}
-#legend {
-  position: absolute;
-  top: calc(100% + 10px);
-  left: 0;
-  gap: 16px;
-  border-radius: 11px;
-  padding: 10px 15px;
-  font-size: 12px;
-}
-#legend span {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-#legend span::before {
-  content: '';
-  display: block;
-  width: 11px;
-  height: 11px;
-  border-radius: 3px;
-  background: #d2d7c7;
-}
-#legend span:nth-child(2)::before {
-  background: #1c84d7;
-}
-#legend span:nth-child(3)::before {
-  background: #eb8123;
-}
-#legend span:nth-child(4)::before {
-  background: #e32c21;
-}
-.system {
-  right: var(--right);
-  top: var(--top);
-  z-index: 3;
-  padding: 6px;
-  gap: 3px;
-}
-.camera {
-  right: var(--right);
-  top: 50%;
-  transform: translateY(-50%);
-  flex-direction: column;
-  padding: 5px;
-  gap: 2px;
-}
-[data-action='home'] {
-  margin-top: 7px;
-  position: relative;
-}
-[data-action='home']::before {
-  content: '';
-  position: absolute;
-  left: 4px;
-  right: 4px;
-  top: -5px;
-  height: 1px;
-  background: var(--line);
-}
-#preferences {
-  position: absolute;
-  right: 0;
-  top: calc(100% + 12px);
-  width: 255px;
-  padding: 18px;
-  max-height: calc(100dvh - var(--top) - var(--bottom) - 70px);
-  overflow: auto;
-}
-#preferences h2 {
-  font-size: 19px;
-  margin: 0 0 10px;
-}
-#preferences button,
-#preferences a {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  position: relative;
-  gap: 8px;
-  width: 100%;
-  font-size: 14px;
-  color: var(--ink);
-  background: none !important;
-}
-#preferences button::before {
-  content: '';
-  background: #c1c6bc;
-  height: 22px;
-  width: 38px;
-  border-radius: 15px;
-  order: 1;
-}
-#preferences button::after {
-  content: '';
-  position: absolute;
-  right: 20px;
-  background: white;
-  width: 15px;
-  height: 15px;
-  box-shadow: 0 1px 3px #26453540;
-  border-radius: 50%;
-  transition: right 0.18s;
-}
-#preferences button[aria-pressed='true']::before {
-  background: #377963;
-}
-#preferences button[aria-pressed='true']::after {
-  right: 4px;
-}
-#preferences p {
-  margin-top: 9px;
-  font-size: 13px;
-  line-height: 1.4;
-  font-weight: 500;
-  color: var(--soft);
-}
-#preferences a {
-  justify-content: flex-start;
-  margin-top: 15px;
-  padding-top: 12px;
-  border-top: 1px solid var(--line);
-}
-#preferences a svg {
-  width: 20px;
-}
-#preferences a.credits {
-  font-size: 12px;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  border: 0;
-  padding-top: 0;
-}
-footer {
-  bottom: var(--bottom);
-  left: var(--left);
-  right: var(--right);
-  display: flex;
-  flex-flow: column;
-  align-items: center;
-  gap: 14px;
-  pointer-events: none;
-}
-#dock,
-#inspector button {
-  pointer-events: auto;
-}
-#dock {
-  gap: 20px;
-  padding: 11px 12px 12px 21px;
-  border-radius: 18px;
-  white-space: nowrap;
-}
-#ledger {
-  gap: 24px;
-  padding-right: 22px;
-  border-right: 1px solid #d2d7ca;
-}
-#ledger span {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  font-size: 11px;
-  line-height: 1.3;
-  font-weight: 700;
-  letter-spacing: 0.075em;
-  text-transform: uppercase;
-  margin-bottom: 3px;
-  color: var(--soft);
-}
-#ledger div {
-  min-width: 53px;
-}
-#ledger div:first-child {
-  min-width: 122px;
-}
-#ledger svg {
-  width: 14px;
-  height: 14px;
-  text-transform: none;
-}
-#ledger em {
-  font-style: normal;
-}
-#ledger b {
-  font-size: 21px;
-  font-weight: 700;
-  letter-spacing: -0.03em;
-  line-height: 1;
-}
-#ledger .over {
-  color: var(--red);
-}
-#ledger small {
-  font-size: 15px;
-  font-weight: 500;
-  color: var(--soft);
-}
-.actions {
-  gap: var(--gap);
-}
-[data-action='stress'] {
-  gap: 7px;
-  padding: 0 13px;
-  background: #e6ecdf;
-  box-shadow: 0 2px #c2cbb8;
-  margin-right: 3px;
-}
-[data-action='stress'][aria-pressed='true'] {
-  box-shadow: 0 2px #153f39;
-}
-[data-action='redo'] svg {
-  transform: scaleX(-1);
-}
-#edit,
-#transport {
-  gap: 2px;
-}
-#transport {
-  position: relative;
-}
-#rate {
-  min-width: 78px;
-  gap: 3px;
-}
-#rate svg {
-  width: 14px;
-  height: 14px;
-  stroke-width: 3;
-}
-#rate[aria-expanded='true'] svg {
-  transform: rotate(180deg);
-}
-#speeds {
-  position: absolute;
-  bottom: calc(100% + 24px);
-  right: calc(2px + var(--size));
-  padding: 4px;
-  box-shadow:
-    0 2px #b4af97,
-    0 6px 26px #193f3744;
-}
-#speeds button {
-  min-width: 70px;
-}
-button.primary {
-  padding: 0 21px;
-  height: calc(var(--size) + 6px);
-  background: var(--sun);
-  font-weight: 700;
-  color: #291c11;
-  font-size: 17px;
-  letter-spacing: -0.025em;
-  border-radius: 11px;
-  box-shadow:
-    inset 0 1px #ffffff4a,
-    0 3px #b74419,
-    0 4px 6px #2a22131c;
-}
-.primary svg {
-  margin-right: 9px;
-  width: 20px;
-}
-@media (hover: hover) {
-  button.primary:hover:not(:disabled) {
-    background: #ff894b;
-  }
-}
-button.primary:active:not(:disabled) {
-  box-shadow: 0 1px #b74419;
-  transform: translateY(2px);
-}
-#hint {
-  border-radius: 9px;
-  padding: 9px 14px;
-  color: #fffdf4;
-  gap: 7px;
-  background: #122f2dda;
-  box-shadow: 0 1px 4px #1f312533;
-  font-size: 14px;
-  font-weight: 500;
-}
-#hint svg {
-  width: 17px;
-  height: 17px;
-}
-#verb {
-  margin-right: -3px;
-}
-#inspector {
-  border-radius: 13px;
-  gap: 20px;
-  font-size: 13px;
-  padding: 11px 8px 11px 16px;
-}
-#part {
-  gap: 10px;
-  margin-right: 4px;
-}
-#part > svg {
-  color: #99572d;
-  width: 28px;
-  height: 28px;
-}
-#inspector.marked #part > svg {
-  color: #e64a1d;
-}
-#inspector span {
-  font-size: 12px;
-  font-weight: 500;
-  color: var(--soft);
-  display: block;
-}
-#inspector b {
-  font-size: 15px;
-}
-#inspector #partName {
-  font-size: 16px;
-}
-#partDetail {
-  margin-top: 2px;
-}
-#inspector > div:not(#part) {
-  min-width: 64px;
-  line-height: 1.4;
-}
-#inspector > div:nth-child(3) {
-  min-width: 80px;
-}
-#bar {
-  display: inline-block;
-  width: 35px;
-  height: 6px;
-  background: var(--line);
-  border-radius: 4px;
-  overflow: hidden;
-  margin-left: 5px;
-}
-#bar i {
-  display: block;
-  height: 100%;
-  border-radius: 4px;
-}
-.broken #partName {
-  color: var(--red);
-}
-#inspector button {
-  height: 36px;
-  min-width: 36px;
-}
-#inspector button svg {
-  width: 18px;
-}
-
-@media (max-width: 920px), (max-height: 600px) {
-  :root {
-    --edge: 12px;
-    --size: 40px;
-    --gap: 7px;
-  }
-  #dock {
-    padding: 8px 8px 9px 15px;
-    gap: 11px;
-    border-radius: 14px;
-  }
-  #ledger {
-    gap: 15px;
-    padding-right: 12px;
-  }
-  #ledger div {
-    min-width: 45px;
-  }
-  #ledger div:first-child {
-    min-width: 104px;
-  }
-  #ledger span {
-    font-size: 10px;
-  }
-  #ledger b {
-    font-size: 18px;
-  }
-  #ledger small {
-    font-size: 13px;
-  }
-  #ledger svg {
-    width: 12px;
-    height: 12px;
-  }
-  [data-action='stress'] {
-    padding: 0;
-  }
-  [data-action='stress'] span {
-    display: none;
-  }
-  button.primary {
-    font-size: 16px;
-    padding: 0 15px;
-    height: 42px;
-  }
-  .brief {
-    padding: 8px 15px 8px 8px;
-    gap: 12px;
-  }
-  h1 {
-    font-size: 16px;
-  }
-  .objective {
-    font-size: 12px;
-  }
-  .brand svg {
-    width: 153px;
-  }
-  .spec {
-    padding-left: 12px;
-  }
-  .system,
-  .camera {
-    padding: 4px;
-    border-radius: 12px;
-  }
-  footer {
-    gap: 10px;
-  }
-  #hint {
-    font-size: 12px;
-    padding: 7px 10px;
-  }
-  #inspector {
-    gap: 13px;
-  }
-}
-@media (min-width: 651px) and (max-width: 742px) {
-  #dock {
-    padding-left: 11px;
-    gap: 6px;
-  }
-  #ledger {
-    gap: 10px;
-    padding-right: 9px;
-  }
-  #ledger div {
-    min-width: 0;
-  }
-  button.primary span {
-    display: none;
-  }
-  #rate {
-    min-width: 61px;
-  }
-  #speeds button {
-    min-width: 54px;
-  }
-  #edit,
-  #transport {
-    gap: 0;
-  }
-}
-@media (max-height: 600px) {
-  :root {
-    --edge: 9px;
-    --size: 36px;
-    --gap: 5px;
-  }
-  .panel {
-    border-radius: 10px;
-  }
-  button {
-    border-radius: 7px;
-  }
-  .brief {
-    padding: 6px 12px 6px 6px;
-    gap: 10px;
-  }
-  [data-mode='sim'] .brief {
-    padding-bottom: 26px;
-  }
-  #outcome {
-    padding-bottom: 4px;
-  }
-  #progressTrack {
-    height: 5px;
-  }
-  #legend {
-    padding: 5px 10px;
-    font-size: 11px;
-    gap: 11px;
-    border-radius: 7px;
-  }
-  #legend span::before {
-    width: 9px;
-    height: 9px;
-  }
-  h1 {
-    font-size: 15px;
-  }
-  .objective {
-    font-size: 11px;
-  }
-  .brand svg {
-    width: 137px;
-  }
-  .camera,
-  .system {
-    padding: 3px;
-  }
-  .camera {
-    gap: 0;
-  }
-  svg {
-    width: 20px;
-    height: 20px;
-  }
-  #dock {
-    padding: 5px 6px 7px 10px;
-    gap: 8px;
-    border-radius: 12px;
-  }
-  #ledger span {
-    margin-bottom: 1px;
-    font-size: 9px;
-  }
-  #ledger b {
-    font-size: 16px;
-  }
-  #ledger small {
-    font-size: 12px;
-  }
-  #ledger div:first-child {
-    min-width: 90px;
-  }
-  #ledger div:not(:first-child) {
-    min-width: 36px;
-  }
-  #ledger {
-    gap: 12px;
-    padding-right: 10px;
-  }
-  #rate {
-    min-width: 58px;
-    font-size: 14px;
-  }
-  #speeds {
-    bottom: calc(100% + 15px);
-  }
-  #speeds button {
-    min-width: 54px;
-  }
-  button.primary {
-    border-radius: 8px;
-    padding: 0 12px;
-    height: 37px;
-    font-size: 14px;
-  }
-  button.primary svg {
-    margin-right: 6px;
-    width: 16px;
-  }
-  footer {
-    gap: 8px;
-  }
-  #hint {
-    padding: 5px 10px;
-    font-size: 11px;
-  }
-  #inspector {
-    padding: 3px 5px 3px 10px;
-    gap: 9px;
-  }
-  #inspector #partName,
-  #inspector b {
-    font-size: 13px;
-  }
-  #inspector span {
-    font-size: 11px;
-  }
-  #inspector > div:not(#part) {
-    min-width: 0;
-    line-height: 1.16;
-  }
-  #inspector > div:nth-child(3) {
-    min-width: 73px;
-  }
-  #part {
-    gap: 6px;
-  }
-  #part > svg {
-    width: 22px;
-    height: 22px;
-  }
-  #bar {
-    width: 25px;
-  }
-  #preferences {
-    width: 230px;
-    padding: 10px 14px;
-  }
-  #preferences h2 {
-    display: none;
-  }
-}
-/* Keep the stress legend above the deck even in a short landscape viewport. */
-@media (orientation: landscape) and (min-width: 550px) and (max-height: 600px),
-  (min-aspect-ratio: 17/9) and (min-width: 930px) {
-  #legend {
-    top: 0;
-    left: calc(100% + 10px);
-    border-radius: 10px;
-    white-space: nowrap;
-  }
-}
-@media (orientation: landscape) and (min-width: 550px) and (max-width: 770px) and (max-height: 600px) {
-  #legend {
-    display: grid;
-    grid-template-columns: auto auto;
-    gap: 5px 11px;
-    height: 49px;
-  }
-  .brief:has(#legend:not([hidden])) .brand svg {
-    width: 108px;
-  }
-}
-@media (orientation: landscape) and (min-width: 550px) and (max-width: 610px) and (max-height: 600px) {
-  .brief:has(#legend:not([hidden])) .brand {
-    display: none;
-  }
-  .brief:has(#legend:not([hidden])) .spec {
-    border: none;
-    padding-left: 6px;
-  }
-}
-@media (min-width: 750px) and (max-height: 600px) {
-  [data-action='stress'] {
-    padding-inline: 10px;
-  }
-  [data-action='stress'] span {
-    display: inline;
-  }
-}
-@media (max-width: 650px) and (orientation: landscape) {
-  button.primary span {
-    display: none;
-  }
-  #ledger {
-    gap: 7px;
-  }
-  #ledger svg {
-    display: none;
-  }
-  #dock {
-    gap: 7px;
-    padding-left: 9px;
-  }
-  #transport,
-  #edit {
-    gap: 0;
-  }
-  [data-action='stress'] {
-    margin-right: 0;
-  }
-  #inspector {
-    max-width: 100%;
-  }
-}
-@media (max-width: 650px) and (orientation: portrait), (max-width: 549px) {
-  :root {
-    --edge: 12px;
-    --size: 40px;
-    --gap: 5px;
-  }
-  .system {
-    padding: 2px 3px;
-    gap: 0;
-  }
-  .brief {
-    display: block;
-    padding: 0;
-    border-radius: 12px;
-  }
-  .brand {
-    width: fit-content;
-    padding: 8px 12px;
-    height: 44px;
-    display: flex;
-    align-items: center;
-  }
-  .brand svg {
-    width: 148px;
-  }
-  .spec {
-    position: absolute;
-    top: calc(100% + 10px);
-    left: 0;
-    width: calc(100vw - var(--left) - var(--right));
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    background: var(--cream);
-    gap: 5px;
-    border-radius: 11px;
-    padding: 12px;
-    border: 0;
-    box-shadow:
-      0 2px 0 #b4af97,
-      0 5px 12px #172f3733;
-  }
-  h1 {
-    font-size: 15px;
-  }
-  .objective {
-    font-size: 12px;
-  }
-  [data-mode='sim'] .brief {
-    padding-bottom: 0;
-  }
-  [data-mode='sim'] .brief .spec {
-    padding-bottom: 32px;
-  }
-  #outcome {
-    top: calc(100% + 66px);
-    bottom: auto;
-    margin: 0 12px;
-    padding: 0;
-    width: calc(100vw - var(--left) - var(--right) - 24px);
-  }
-  #legend {
-    width: calc(100vw - var(--left) - var(--right));
-    top: calc(100% + 92px);
-    gap: 1px;
-    justify-content: space-between;
-    padding: 7px 10px;
-    font-size: 11px;
-  }
-  [data-mode='sim'] #legend {
-    top: calc(100% + 115px);
-  }
-  #legend span {
-    gap: 4px;
-  }
-  #legend span::before {
-    width: 9px;
-    height: 9px;
-  }
-  .camera {
-    top: auto;
-    bottom: calc(var(--bottom) + 195px);
-    transform: none;
-    flex-direction: row;
-  }
-  [data-action='home'] {
-    margin-top: 0;
-    margin-left: 6px;
-  }
-  [data-action='home']::before {
-    left: -5px;
-    top: 4px;
-    bottom: 4px;
-    width: 1px;
-    height: auto;
-  }
-  #dock {
-    padding: 10px;
-    flex-direction: column;
-    width: min(100%, 430px);
-    gap: 8px;
-  }
-  #ledger {
-    gap: 0;
-    width: 100%;
-    justify-content: space-between;
-    padding: 0 7px 10px;
-    border-right: 0;
-    border-bottom: 1px solid var(--line);
-  }
-  #ledger span {
-    margin-bottom: 2px;
-  }
-  #ledger div {
-    min-width: 0;
-  }
-  .actions {
-    width: 100%;
-    justify-content: space-between;
-  }
-  #edit,
-  #transport {
-    justify-content: space-evenly;
-    flex: 1;
-    gap: 0;
-  }
-  button.primary {
-    height: 40px;
-    font-size: 15px;
-    padding: 0 15px;
-  }
-  button.primary svg {
-    width: 17px;
-    margin-right: 5px;
-  }
-  #rate {
-    min-width: 60px;
-    font-size: 14px;
-  }
-  #rate svg {
-    width: 12px;
-  }
-  #speeds button {
-    min-width: 55px;
-  }
-  #speeds {
-    bottom: calc(100% + 20px);
-  }
-  #inspector {
-    padding: 10px 14px;
-    width: min(100%, 430px);
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 6px;
-    position: relative;
-  }
-  #inspector #partName {
-    font-size: 14px;
-  }
-  #inspector #part {
-    width: 100%;
-    gap: 7px;
-    padding-right: 34px;
-  }
-  #inspector #part > svg {
-    width: 24px;
-    height: 24px;
-  }
-  #inspector #partDetail {
-    font-size: 11px;
-    margin: 0;
-  }
-  #inspector button {
-    position: absolute;
-    top: 6px;
-    right: 8px;
-  }
-  #inspector > div:not(#part) {
-    line-height: 1.2;
-    min-width: 0;
-  }
-  #inspector b {
-    font-size: 14px;
-  }
-  #inspector span {
-    font-size: 11px;
-  }
-  #bar {
-    width: 28px;
-  }
-  body:has(#inspector:not([hidden])) .camera {
-    bottom: calc(var(--bottom) + 238px);
-  }
-}
-@media (min-width: 374px) and (max-width: 417px) and (orientation: portrait) {
-  [data-mode='plan'] [data-action='stress'] {
-    padding-inline: 8px;
-  }
-  [data-mode='plan'] [data-action='stress'] span {
-    display: inline;
-    font-size: 13px;
-  }
-}
-@media (max-width: 417px) {
-  h1 {
-    font-size: 14px;
-  }
-  .objective {
-    font-size: 11px;
-  }
-  button.primary span {
-    display: none;
-  }
-  .spec {
-    padding-inline: 10px;
-  }
-  #ledger {
-    padding-inline: 2px;
-  }
-}
-@media (max-width: 359px) {
-  :root {
-    --edge: 8px;
-    --size: 36px;
-  }
-  .system {
-    padding: 4px 3px;
-  }
-  .brand svg {
-    width: 123px;
-  }
-  .spec {
-    padding: 8px 11px;
-    gap: 0;
-  }
-  #legend {
-    font-size: 10px;
-  }
-  button.primary {
-    padding: 0 10px;
-  }
-  #dock {
-    padding: 8px;
-    gap: 5px;
-  }
-  #ledger {
-    padding-bottom: 6px;
-  }
-  #ledger small {
-    font-size: 11px;
-  }
-  #ledger b {
-    font-size: 16px;
-  }
-  #ledger span {
-    font-size: 9px;
-  }
-  #hint {
-    font-size: 11px;
-  }
-  [data-action='plan'] svg {
-    display: none;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  * {
-    transition: none !important;
-  }
-}
-.system > a {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: var(--size);
-  min-width: 34px;
-  border-radius: 8px;
-  font-size: 24px;
-}
-.system > a:hover,
-.system > a:focus-visible {
-  background: #f6dfb9;
-}
-#levels {
-  font-size: 14px;
-  gap: 7px;
-  padding: 0 7px;
-  background: #f8e8c9;
-}
-#levels svg {
-  width: 18px;
-  height: 18px;
-}
-#legend span:first-child:before {
-  border: 2px solid #f43685;
-  background: none;
-  border-radius: 50%;
-  box-sizing: border-box;
-}
-#inspector {
-  position: relative;
-}
-#diagnostic {
-  position: absolute;
-  bottom: calc(100% + 4px);
-  left: 50%;
-  transform: translateX(-50%);
-  font-size: 12px;
-  white-space: pre;
-  padding: 6px 10px;
-  border-radius: 8px;
-}
-@media (max-width: 1050px) {
-  #levels span {
-    display: none;
-  }
-  .system > a {
-    min-width: 30px;
-  }
-}
-@media (max-width: 1059px) and (orientation: landscape) {
-  .brief:has(#legend:not([hidden])) .brand {
-    display: none;
-  }
-  .brief:has(#legend:not([hidden])) .spec {
-    border: 0;
-    padding: 0;
-  }
-}
-@media (max-width: 750px) and (orientation: landscape) {
-  .brief .brand {
-    display: none;
-  }
-  .brief .spec {
-    border: 0;
-    padding: 0;
-  }
-  #legend {
-    display: grid;
-    grid-template-columns: auto auto;
-  }
-}
-@media (max-width: 430px) {
-  .brand svg {
-    width: 116px;
-  }
-  .system > a {
-    min-width: 26px;
-  }
-  #diagnostic {
-    font-size: 10px;
-  }
-}
-@media (max-width: 345px) {
-  .brand svg {
-    width: 92px;
-  }
-  .system > a {
-    min-width: 23px;
-  }
 }
 .campaign {
   overflow: auto;
@@ -1376,57 +246,6 @@ button.primary:active:not(:disabled) {
   }
   .site footer {
     font-size: 12px;
-  }
-}
-@media (orientation: landscape) {
-  [data-environment='farm'] #hint,
-  [data-environment='alpine'] #hint {
-    align-self: flex-start;
-  }
-  [data-environment='farm'] #inspector {
-    align-self: flex-start;
-    flex-wrap: wrap;
-    width: min(35vw, 350px);
-    gap: 7px;
-  }
-  [data-environment='farm'] #part {
-    width: 100%;
-  }
-  [data-environment='farm'] #inspector button {
-    position: absolute;
-    right: 3px;
-    top: 3px;
-  }
-  [data-environment='farm'] #diagnostic {
-    left: 0;
-    transform: none;
-    font-size: 10px;
-  }
-}
-@media (orientation: landscape) and (max-width: 720px) {
-  [data-environment='farm'] #hint {
-    display: none;
-  }
-}
-@media (orientation: landscape) and (min-width: 820px) {
-  [data-environment='alpine'] #inspector {
-    align-self: flex-start;
-    flex-wrap: wrap;
-    width: min(27vw, 290px);
-    gap: 7px;
-  }
-  [data-environment='alpine'] #part {
-    width: 100%;
-  }
-  [data-environment='alpine'] #inspector button {
-    position: absolute;
-    right: 3px;
-    top: 3px;
-  }
-  [data-environment='alpine'] #diagnostic {
-    left: 0;
-    transform: none;
-    font-size: 10px;
   }
 }
 @media (min-width: 721px) and (max-height: 850px) {
@@ -1572,61 +391,6 @@ button.primary:active:not(:disabled) {
   }
 }
 
-/* The brief stays compact during simulation. Tapping the counter expands
-   the full list of protected assets and star requirements. */
-.spec {
-  display: flex;
-  align-items: center;
-  gap: 15px;
-}
-#goals {
-  font-size: 12px;
-  background: #e5ecdc;
-  flex-direction: column;
-  padding: 0 6px;
-  line-height: 1.1;
-  gap: 1px;
-}
-#goals small {
-  font-size: 11px;
-  font-weight: 700;
-}
-#goals svg {
-  width: 20px;
-  height: 20px;
-}
-#feedback {
-  font-size: 13px;
-  color: var(--soft);
-}
-[data-outcome='failed'] #feedback {
-  color: var(--red);
-  font-weight: 700;
-}
-[data-outcome='failed'] #goals:not([aria-expanded='true']) {
-  color: var(--red);
-  background: #ffe0c9;
-}
-[data-outcome='failed'] #progressFill {
-  background: var(--red);
-}
-#checklist,
-#delays {
-  position: absolute;
-  bottom: calc(100% + 12px);
-  width: 300px;
-  padding: 16px;
-  font-size: 13px;
-  white-space: normal;
-  z-index: 4;
-  max-height: calc(100dvh - 115px - var(--top) - var(--bottom));
-  overflow-y: auto;
-}
-#checklist {
-  top: calc(100% + 12px);
-  bottom: auto;
-  left: 0;
-}
 #checklist h2,
 #delays h2 {
   font-size: 16px;
@@ -1678,459 +442,491 @@ button.primary:active:not(:disabled) {
 #targets li:nth-child(3)::after {
   content: '★★★';
 }
-#inspector.locked #part {
-  color: #8b491b;
+/* The canvas occupies its own rectangle between the two rails. */
+body:not(.campaign) {
+  --top: env(safe-area-inset-top, 0px);
+  --bottom: env(safe-area-inset-bottom, 0px);
+  --left: env(safe-area-inset-left, 0px);
+  --right: env(safe-area-inset-right, 0px);
+  --size: 40px;
+  --north: 42px;
+  --south: 48px;
+  --start: calc(var(--top) + var(--north));
+  --end: calc(var(--bottom) + var(--south));
+  background: var(--cream);
 }
-#inspector.locked #partDetail {
-  color: inherit;
+#scene {
+  inset: var(--start) var(--right) var(--end) var(--left);
+  width: calc(100vw - var(--left) - var(--right));
+  height: calc(100dvh - var(--start) - var(--end));
 }
-
-#views {
+#hud {
   position: fixed;
-  left: var(--left);
-  top: 50%;
-  transform: translateY(-50%);
+  inset: var(--top) var(--right) var(--bottom) var(--left);
+  pointer-events: none;
   display: flex;
   flex-direction: column;
-  padding: 5px;
-  gap: 4px;
+  justify-content: space-between;
 }
-#views button {
-  padding: 4px;
-  flex-direction: column;
-  justify-content: center;
-  font-size: 11px;
-  gap: 3px;
-  width: 68px;
-  height: 52px;
-  box-shadow: none;
-  margin: 0;
-  transition: transform 0.08s;
+#hud > * {
+  pointer-events: auto;
 }
-#views [data-action='stress'] span {
-  display: inline;
-}
-#views [data-action='stress']:not([aria-pressed='true']):not(:hover) {
-  background: transparent;
-}
-#views [data-action='overlay'] {
-  border-top: 1px solid #d8d9c9;
-}
-#views [data-action='overlay'][aria-pressed='true'] {
-  color: #155745;
-  background: #daead5 !important;
-}
-
-/* Each stage shows its absolute firing time. Only the delay editor
-   shows relative values, in quarter-second increments. */
-#sequence {
+#strip,
+#dock,
+#edit,
+#transport,
+#views,
+#outcome,
+#sequence,
+.zoom,
+#more,
+#part {
   display: flex;
   align-items: center;
-  position: relative;
-  gap: 5px;
-  border-right: 1px solid #d2d7ca;
-  padding-right: 12px;
 }
-[data-action='stage'][data-value='0'] {
-  --stage: #e4472b;
-  --wash: #fee1d2;
+#strip,
+#dock {
+  background: var(--cream);
+  padding-inline: 4px;
+  box-shadow: 0 1px 5px #182c221f;
+  gap: 2px;
 }
-[data-action='stage'][data-value='1'] {
-  --stage: #186cc5;
-  --wash: #daedff;
+#strip {
+  height: var(--north);
 }
-[data-action='stage'][data-value='2'] {
-  --stage: #8c47b5;
-  --wash: #eedaee;
+#dock {
+  height: var(--south);
+  justify-content: center;
+  box-shadow: 0 -1px 5px #182c221f;
 }
-#sequence [data-action='stage'] {
+#strip a,
+#more a {
   display: grid;
-  grid-template-columns: auto 1fr;
-  column-gap: 6px;
-  padding: 4px 8px;
-  background: #eeeee2;
-  color: var(--ink);
-  line-height: 1.1;
+  place-items: center;
+  width: var(--size);
+  height: var(--size);
+  font-size: 25px;
+  border-radius: 6px;
 }
-#sequence [data-action='stage'][aria-pressed='true'] {
-  background: var(--wash) !important;
-  box-shadow: inset 0 0 0 2px var(--stage);
-}
-[data-action='stage'] b {
-  grid-row: span 2;
+#strip h1 {
   font-size: 14px;
-  font-weight: 700;
-  border-radius: 50%;
-  background: var(--stage);
-  color: white;
-  width: 23px;
-  height: 23px;
-  line-height: 23px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1;
+  text-align: center;
 }
-[data-action='stage'] span,
-[data-action='stage'] small {
-  display: block;
-  min-width: 40px;
+#hud svg,
+#restore svg {
+  width: 19px;
+  height: 19px;
+}
+#hud button {
+  border-radius: 6px;
+}
+#goals {
+  gap: 4px;
+  padding: 0 5px;
+  color: #226851;
+}
+#goals small {
   font-size: 12px;
-  font-weight: 700;
 }
-[data-action='stage'] span {
+#views {
+  gap: 2px;
+}
+body:not(.building) #views button:not([data-action='stress']),
+#viewMenu,
+#progressTrack,
+.primary span,
+#ledger span,
+#dock #complete:empty {
+  display: none;
+}
+#views [data-action='overlay'][aria-pressed='true'] {
+  background: #d7e8d9 !important;
+  color: var(--ink);
+}
+#ledger {
+  font-size: 15px;
+  white-space: nowrap;
+  letter-spacing: -0.4px;
+  padding: 0 8px;
+  min-width: 110px;
+}
+#budget {
   color: var(--soft);
-  font-weight: 500;
 }
-#sequence [data-action='stage']:disabled {
-  opacity: 1;
+.over,
+[data-outcome='failed'] #feedback,
+.broken #partName {
+  color: var(--red);
 }
-#sequence .elapsed:disabled {
-  opacity: 0.7;
+#stages {
+  position: relative;
 }
-#delays {
+#stages sup {
+  position: absolute;
+  right: 1px;
+  top: 1px;
+  font-size: 10px;
+  background: var(--ink);
+  color: white;
+  border-radius: 10px;
+  padding: 0 4px;
+}
+[data-action='redo'] svg {
+  transform: scaleX(-1);
+}
+#hud .primary {
+  background: var(--sun);
+  color: #291d10;
+  gap: 4px;
+  padding: 0 15px;
+  font-weight: 700;
+  margin-left: 4px;
+}
+#outcome {
+  gap: 6px;
+  font-size: 13px;
+}
+#complete {
+  color: #14644e;
+}
+#restore {
+  position: fixed;
+  right: calc(var(--right) + 5px);
+  top: calc(var(--top) + 5px);
+  background: #fffaec99;
+}
+.cinema #scene {
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+}
+#preferences,
+#checklist,
+#intro,
+#feedback,
+#inspector,
+#legend,
+#speeds,
+#sequence,
+#delays,
+#views.popup {
+  position: absolute;
+  z-index: 4;
+  background: var(--cream);
+  border-radius: 8px;
+  box-shadow: 0 3px 14px #153f3933;
+  padding: 12px;
+  font-size: 13px;
+  max-width: calc(100% - 8px);
+  max-height: calc(100% - var(--north) - var(--south) - 10px);
+  overflow: auto;
+}
+#preferences,
+#checklist,
+#views.popup {
+  right: 4px;
+  top: calc(var(--north) + 4px);
+  width: 285px;
+}
+#views.popup {
+  width: auto;
+  padding: 3px;
+}
+#preferences button:not([data-action='zoom']),
+#preferences a {
+  padding: 0 8px;
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+#preferences p,
+.records {
+  margin: 10px 0;
+  color: var(--soft);
+}
+#preferences .zoom,
+#more {
+  float: right;
+  clear: right;
+}
+#checklist h2,
+#delays h2 {
+  font-size: 15px;
+}
+#checklist .objective {
+  margin-top: 6px;
+}
+#intro,
+#feedback,
+#legend {
+  top: calc(var(--north) + 5px);
   left: 50%;
   transform: translateX(-50%);
+  width: max-content;
+  gap: 10px;
+  height: auto;
 }
-#delays p {
-  margin: 6px 0 12px;
+#intro {
+  z-index: 2;
+  text-align: left;
+}
+#hud #feedback,
+#hud #legend,
+#hud #inspector {
+  pointer-events: none;
+  z-index: 1;
+}
+#feedback,
+#legend {
+  padding: 6px 9px;
+}
+#legend {
+  display: flex;
+  gap: 8px;
+  font-size: 11px;
+}
+#legend span:before {
+  content: '';
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-right: 3px;
+  background: #e53683;
+}
+#legend span:nth-child(2):before {
+  background: #208ac8;
+}
+#legend span:nth-child(3):before {
+  background: #fa9444;
+}
+#legend span:last-child:before {
+  background: #d33;
+}
+#hud:has(#feedback:not([hidden])) #legend {
+  visibility: hidden;
+}
+#inspector,
+#speeds,
+#sequence,
+#delays {
+  bottom: calc(var(--south) + 5px);
+  right: 5px;
+}
+#inspector {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 9px;
+  max-width: min(460px, 100% - 10px);
+  padding: 6px 9px;
+}
+#inspector button {
+  pointer-events: auto;
+  margin-left: auto;
+}
+#part {
+  gap: 6px;
+}
+#inspector span {
+  display: block;
+  font-size: 11px;
   color: var(--soft);
-  font-weight: 500;
-  line-height: 1.45;
+}
+#diagnostic {
+  order: 1;
+  font-size: 11px;
+  white-space: pre-wrap;
+}
+#sequence {
+  padding: 4px;
+  gap: 3px;
+  background: var(--cream);
+}
+#sequence [data-action='stage'] {
+  height: 44px;
+  width: 71px;
+  display: grid;
+  grid-template-columns: auto auto;
+  font-size: 11px;
+  gap: 0 4px;
+}
+#sequence b {
+  grid-row: span 2;
+  font-size: 15px;
+}
+#sequence [data-action='stage'][aria-pressed='true'] {
+  background: #bc391e !important;
+}
+#sequence [data-value='1'][aria-pressed='true'] {
+  background: #186cc5 !important;
+}
+#sequence [data-value='2'][aria-pressed='true'] {
+  background: #7836a4 !important;
+}
+#sequence:has(#delays:not([hidden])) {
+  overflow: visible;
+}
+#delays {
+  width: 290px;
+  max-width: none;
+  max-height: calc(100dvh - 118px);
+  bottom: 56px;
+  right: 0;
 }
 #delays div {
   display: flex;
   align-items: center;
-  gap: 4px;
-  margin-top: 6px;
-}
-#delays label {
-  margin-right: auto;
-}
-#delays output {
-  min-width: 56px;
-  text-align: center;
-}
-#delays button {
-  background: #e6ecdf;
+  justify-content: space-between;
 }
 #timed {
-  margin-top: 14px;
+  background: var(--sun);
   width: 100%;
 }
-#ledger #expert {
-  color: #965514;
+#speeds {
+  display: flex;
+  padding: 4px;
 }
-#ledger #expert.over {
-  color: #a83824;
+#rate {
+  gap: 2px;
+  min-width: 52px;
 }
-@media (min-width: 1060px) and (max-width: 1240px) {
-  .sequential #ledger {
-    gap: 14px;
-    padding-right: 14px;
-  }
-  .sequential #dock {
-    gap: 12px;
-  }
-  .sequential .primary span {
-    display: none;
-  }
+#hud #rate svg {
+  width: 12px;
 }
-@media (max-width: 1059px), (max-height: 600px) {
-  .sequential #ledger {
-    gap: 10px;
-    padding-right: 9px;
-  }
-  .sequential #ledger div {
-    min-width: 0;
-  }
-  .sequential #dock {
-    gap: 8px;
-    padding-left: 10px;
-  }
-  .sequential .primary span {
-    display: none;
-  }
-  #sequence {
-    gap: 3px;
-    padding-right: 6px;
-  }
-  #sequence [data-action='stage'] {
-    padding: 2px 5px;
-    column-gap: 3px;
-  }
-  [data-action='stage'] b {
-    font-size: 11px;
-    width: 17px;
-    height: 17px;
-    line-height: 17px;
-  }
-  [data-action='stage'] small,
-  [data-action='stage'] span {
-    font-size: 10px;
-    min-width: 34px;
-  }
-  #ledger #expert {
-    font-size: 16px;
-  }
-  #feedback {
-    font-size: 11px;
-  }
-  .spec {
-    gap: 8px;
-  }
-}
-@media (orientation: landscape) and (max-height: 600px) {
-  #views {
-    padding: 3px;
-    gap: 2px;
-  }
-  #views button {
-    font-size: 10px;
-    width: 56px;
-    height: 42px;
-    gap: 1px;
-  }
-  #views svg {
-    width: 18px;
-    height: 18px;
-  }
-  #checklist,
-  #delays {
-    padding: 10px 13px;
-    font-size: 12px;
-    max-height: calc(100dvh - var(--top) - var(--bottom) - 100px);
-  }
-  #checklist h2,
-  #delays h2 {
-    font-size: 14px;
-  }
-  #checklist li {
-    padding: 2px 0;
-  }
-  #ledger #expert {
-    font-size: 15px;
-  }
-  #hint {
-    align-self: flex-start;
-  }
-  /* Keep the lower stories clear while marking cuts on a phone. The
-     structure and stress views retain the full diagnostic readout. */
-  .building[data-view='architecture'] #inspector {
-    position: fixed;
-    top: var(--top);
-    left: 52%;
-    transform: translateX(-50%);
-  }
-  .building[data-view='architecture'] #inspector > :is(output, div:not(#part)) {
-    display: none;
-  }
-}
-@media (orientation: landscape) and (max-height: 600px) and (max-width: 810px) {
-  .building[data-view='architecture'] #inspector {
-    top: auto;
-    bottom: calc(var(--bottom) + 56px);
-  }
-}
-body:has(#delays:not([hidden])) #inspector,
-body:has(#delays:not([hidden])) #hint {
+#hud:has(#sequence:not([hidden])) #inspector {
   visibility: hidden;
 }
-@media (orientation: landscape) and (max-width: 1059px) {
-  .sequential #ledger svg {
-    display: none;
-  }
-  .building .brand {
-    display: none;
-  }
-  .building .spec {
-    border: none;
-    padding: 0 0 0 5px;
-  }
-  .building .spec > div {
-    max-width: min(45vw, 360px);
-  }
-  .brief:has(#legend:not([hidden])) .spec > div {
-    max-width: min(31vw, 300px);
-  }
-  #legend {
-    display: grid;
-    grid-template-columns: auto auto;
-    gap: 5px 11px;
-  }
-}
-@media (min-width: 650px) and (max-width: 919px) {
-  .sequential #ledger div:nth-child(3) {
-    display: none;
-  }
-}
-@media (min-width: 550px) and (max-width: 780px) {
-  .sequential #ledger div:nth-child(n + 3) {
-    display: none;
-  }
-  #sequence [data-action='stage'] {
-    grid-template-columns: 1fr;
-    row-gap: 2px;
-    padding: 3px 4px;
-  }
-  #sequence [data-action='stage'] b {
-    display: inline-block;
-    grid-row: auto;
-    justify-self: center;
-  }
-  #sequence [data-action='stage'] small {
-    display: none;
-  }
-  #sequence [data-action='stage'] span {
-    font-size: 9px;
-  }
-}
-@media (max-width: 650px) and (orientation: portrait), (max-width: 549px) {
-  .spec {
-    min-height: 74px;
-  }
-  .spec > div {
-    flex: 1;
-  }
-  #checklist {
-    width: 100%;
-  }
-  body.building:has(#inspector:not([hidden])) .camera {
-    bottom: calc(var(--bottom) + 196px);
-  }
-  #views {
-    top: auto;
-    bottom: calc(var(--bottom) + 192px);
-    transform: none;
-    flex-direction: row;
-  }
-  #views button {
-    width: 49px;
-    font-size: 10px;
-  }
-  .building .camera {
-    bottom: calc(var(--bottom) + 196px);
-    gap: 0;
-  }
-  #sequence {
-    border: 0;
-    padding-right: 0;
-    width: 100%;
-    justify-content: space-evenly;
-  }
-  #ledger div {
+@media (max-width: 700px) {
+  #ledger {
+    font-size: 13px;
+    padding-inline: 2px;
     min-width: 0;
   }
-  .sequential #dock {
-    padding: 7px;
+  #dock {
+    gap: 0;
+    justify-content: space-evenly;
   }
-  .building #inspector {
-    position: fixed;
-    top: calc(var(--top) + 180px);
-    left: var(--left);
-    width: calc(100vw - var(--right) - var(--left));
+  #hud .primary {
+    padding: 0 9px;
+    margin: 0;
   }
-  .building #hint {
-    display: none;
+  #strip {
+    gap: 0;
   }
-}
-
-@media (orientation: landscape) and (max-height: 360px) {
-  #views button {
-    height: 35px;
+  #strip h1 {
+    font-size: 13px;
   }
-  #views button svg {
-    height: 16px;
+  #complete {
+    font-size: 0;
   }
-  .building #hint {
-    display: none;
+  #complete::before {
+    content: '✓';
+    font-size: 16px;
   }
 }
-@media (orientation: landscape) and (min-width: 550px) and (max-width: 650px) {
-  .brief:has(#legend:not([hidden])) .spec > div {
-    max-width: 51vw;
+@media (max-height: 599px) and (orientation: landscape) {
+  body:not(.campaign) {
+    --north: 44px;
+    --south: 0px;
   }
-  #legend {
-    position: fixed;
-    top: calc(var(--top) + 49px);
-    left: auto;
-    right: var(--right);
-    height: auto;
+  #hud {
+    flex-direction: row;
+    justify-content: start;
   }
-  #ledger div:nth-child(3),
-  .sequential #transport [data-action='step'] {
-    display: none;
+  #strip {
+    flex: 1;
+    min-width: 0;
   }
-  .sequential #rate {
-    min-width: 42px;
+  #dock {
+    height: var(--north);
+    gap: 0;
   }
-  .sequential #dock {
-    gap: 4px;
+  #strip,
+  #dock {
+    padding: 0 2px;
   }
-}
-@media (max-width: 399px) {
-  #views {
-    padding: 3px;
-    gap: 2px;
-  }
-  #views button {
-    width: 44px;
-    font-size: 9px;
-    height: 43px;
-  }
-  .building .camera {
-    padding: 2px;
-    bottom: calc(var(--bottom) + 195px);
-  }
-  .building .camera button {
-    min-width: 33px;
-  }
-  .building [data-action='home'] {
-    margin-left: 3px;
-  }
-}
-
-/* Keep the stage and selection controls out of the lower storeys. */
-.building #views button {
-  padding-inline: 1px;
-}
-@media (orientation: landscape) {
-  :root:has(.building) {
-    --edge: clamp(5px, 0.9vw, 14px);
-  }
-  .building #views, .building .camera, .building .system {
-    padding: 3px;
-    gap: 1px;
-  }
-  .building #dock {
-    padding-block: 5px;
-  }
-  .building #hint {
-    display: none;
-  }
-  .building[data-mode='plan'] .brief, .building .system {
-    padding-block: 4px;
-  }
-  .building #inspector {
-    gap: 10px;
-    padding: 4px 6px;
-  }
-  .building #views button {
-    height: clamp(35px, 10vh, 46px);
-    width: clamp(58px, 7vw, 67px);
-  }
-}
-@media (orientation: landscape) and (max-height: 600px) {
-  .building[data-view='architecture'] #inspector {
-    top: var(--top);
+  #sequence,
+  #speeds {
     bottom: auto;
+    top: 48px;
   }
-  .building #views button {
-    font-size: 10px;
+  #delays {
+    bottom: auto;
+    top: 54px;
+  }
+  #inspector {
+    left: 5px;
   }
 }
-@media (orientation: landscape) and (max-width: 810px) {
-  .building[data-view='architecture'] #inspector {
-    left: var(--left);
-    transform: none;
+@media (max-width: 620px) and (orientation: landscape), (max-width: 359px) {
+  body:not(.campaign) {
+    --size: 36px;
   }
-  .building[data-view='architecture'][data-mode='plan']:has(#inspector:not([hidden])) .brief {
-    visibility: hidden;
+  #hud .primary svg {
+    display: none;
   }
+  #hud .primary {
+    padding: 0 7px;
+  }
+  #strip h1 {
+    font-size: 12px;
+  }
+}
+#viewMenu:not([hidden]) {
+  display: flex;
+}
+#more a {
+  font-size: 22px;
+}
+#hud #intro:active {
+  transform: translateX(-50%);
+}
+#hud .zoom button {
+  width: 40px;
+}
+#hud #preferences #more a {
+  padding: 0;
+  justify-content: center;
+}
+#hud #preferences #more {
+  float: none;
+}
+#hud #speeds {
+  z-index: 5;
+}
+#checklist [data-action='overlay'] {
+  padding-inline: 10px;
+  gap: 6px;
+}
+#resultDetail:not(:empty) {
+  margin: 10px 0;
+  color: var(--ink);
+}
+#checklist #conditions li:only-child {
+  display: none;
+}
+.building #checklist #conditions li:only-child {
+  display: flex;
+}
+#hud #preferences button[aria-pressed='false'] {
+  color: var(--soft);
+}
+#hud #preferences button[aria-pressed='false']::after {
+  content: 'Off';
+}
+#hud #preferences button[aria-pressed='true']::after {
+  content: 'On';
+}
+#hud #preferences :is([data-action='fx'], [data-action='ambient']) {
+  justify-content: space-between;
+  min-width: 165px;
+}
+#outcome {
+  white-space: nowrap;
 }

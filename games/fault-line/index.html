@@ -97,13 +97,8 @@
         <path d="m2 15 12-12h7v7L9 22H2zm0 0h7v7m0-7L21 3" />
       </symbol>
     </svg>
-    <header class="brief panel">
-      <a
-        class="brand"
-        href="../../"
-        title="Back to Arcade"
-        aria-label="Fault Line · Back to Arcade"
-      >
+    <div hidden>
+      <a class="brand" href="../../" title="Arcade" aria-label="Fault Line · Back to Arcade">
         <svg viewBox="0 0 260 48" aria-hidden="true">
           <circle cx="40" cy="11" r="9" fill="#f87537" />
           <path d="M0 42 24 6l8 12-11 11 7 .2L14 42Zm19 0 15-16-6-1 8-6 16 23Z" />
@@ -113,12 +108,17 @@
           />
         </svg>
       </a>
-      <div class="spec">
-        <div>
-          <h1>Pine River Trestle</h1>
-          <p class="objective">Drop <b id="goal">65%</b> of the track by 6 m</p>
-          <p id="feedback" hidden role="status"></p>
-        </div>
+    </div>
+    <div id="hud">
+      <header id="strip">
+        <a id="levels" href="?levels" aria-label="Choose a site" title="Choose a site"
+          ><svg viewBox="0 0 24 24">
+            <path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z" /></svg
+        ></a>
+
+        <a id="previous" aria-label="Previous level">‹</a>
+        <h1>Pine River Trestle</h1>
+        <a id="next" aria-label="Next level">›</a>
         <button
           id="goals"
           aria-expanded="false"
@@ -128,44 +128,160 @@
         >
           <svg><use href="#list" /></svg><small id="tally"></small>
         </button>
-        <section id="checklist" class="panel" hidden>
-          <h2>Objectives</h2>
-          <ul id="conditions"></ul>
-          <h2>Star targets</h2>
-          <ul id="targets"></ul>
-        </section>
-      </div>
-      <div id="outcome" hidden>
-        <div id="progressTrack"><div id="progressFill"></div></div>
-        <span id="progress">0%</span><span id="complete" hidden role="status">Goal met</span>
-      </div>
-      <div id="legend" class="panel" hidden aria-label="Stress colors">
-        <span>Joint</span><span>Tension</span><span>Compression</span><span>Critical</span>
-      </div>
-    </header>
 
-    <nav class="system panel" aria-label="Game settings">
-      <a id="previous" aria-label="Previous level" title="Previous level">‹</a>
-      <a id="levels" href="?levels" title="Choose a site"
-        ><svg viewBox="0 0 24 24">
-          <path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z" /></svg
-        ><span>Levels</span></a
-      >
-      <a id="next" aria-label="Next level" title="Next level">›</a>
-      <button
-        id="settings"
-        title="Settings"
-        aria-label="Settings"
-        aria-expanded="false"
-        aria-controls="preferences"
-      >
-        <svg><use href="#gear" /></svg>
+        <button id="viewMenu" aria-label="View modes" title="View modes" aria-expanded="false">
+          <svg><use href="#building" /></svg>
+        </button>
+        <nav id="views" class="panel" aria-label="Inspection">
+          <button
+            data-action="view"
+            data-value="architecture"
+            title="Architectural view"
+            aria-label="Architectural view"
+          >
+            <svg><use href="#building" /></svg>
+          </button>
+          <button
+            data-action="view"
+            data-value="structure"
+            title="Structural view"
+            aria-label="Structural view"
+          >
+            <svg><use href="#frame" /></svg>
+          </button>
+          <button
+            data-action="stress"
+            aria-pressed="false"
+            title="Show stress (S)"
+            aria-label="Stress"
+          >
+            <svg><use href="#stress-meter" /></svg>
+          </button>
+        </nav>
+        <button data-action="home" title="Reset view (0)" aria-label="Reset view">
+          <svg><use href="#target" /></svg>
+        </button>
+        <button
+          id="settings"
+          title="Settings"
+          aria-label="Settings"
+          aria-expanded="false"
+          aria-controls="preferences"
+        >
+          <svg><use href="#gear" /></svg>
+        </button>
+        <button id="fullscreen" title="Fullscreen" aria-label="Fullscreen">
+          <svg><use href="#fill-screen" /></svg>
+        </button>
+      </header>
+      <footer id="dock">
+        <div id="ledger"><b id="cost">$0</b> <small id="budget"></small></div>
+        <button
+          id="stages"
+          hidden
+          aria-label="Edit stages"
+          title="Edit stages"
+          aria-expanded="false"
+        >
+          <svg><use href="#clock" /></svg><sup>1</sup>
+        </button>
+        <div id="outcome" hidden>
+          <div id="progressTrack"><div id="progressFill"></div></div>
+          <span id="progress">0%</span><span id="complete" hidden role="status">Goal met</span>
+        </div>
+        <div id="edit">
+          <button data-action="undo" title="Undo (Ctrl+Z)" aria-label="Undo">
+            <svg><use href="#undo-icon" /></svg>
+          </button>
+          <button data-action="redo" title="Redo (Ctrl+Shift+Z)" aria-label="Redo">
+            <svg><use href="#undo-icon" /></svg>
+          </button>
+          <button data-action="clear" title="Clear plan" aria-label="Clear plan">
+            <svg><use href="#bin" /></svg>
+          </button>
+        </div>
+        <button
+          data-action="run"
+          class="primary"
+          title="Run simulation (Space)"
+          aria-label="Run simulation"
+        >
+          <svg><use href="#play" /></svg>Run
+        </button>
+        <div id="transport" hidden>
+          <button data-action="pause" title="Pause (Space)" aria-label="Pause">
+            <svg><use href="#pause-icon" /></svg>
+          </button>
+          <button data-action="step" title="Step forward (.)" aria-label="Step forward" disabled>
+            <svg><use href="#step-icon" /></svg>
+          </button>
+          <button
+            id="rate"
+            aria-expanded="false"
+            aria-controls="speeds"
+            aria-label="Simulation speed"
+            title="Simulation speed"
+          >
+            <b>1×</b><svg><use href="#caret" /></svg>
+          </button>
+          <div id="speeds" class="panel" hidden>
+            <button data-action="speed" data-value="2">2×</button>
+            <button data-action="speed" data-value="1">1×</button>
+            <button data-action="speed" data-value=".5">0.5×</button>
+            <button data-action="speed" data-value=".25">0.25×</button>
+            <button data-action="speed" data-value=".1">0.1×</button>
+          </div>
+          <button data-action="replay" title="Replay (R)" aria-label="Replay">
+            <svg><use href="#replay-icon" /></svg>
+          </button>
+          <button id="hideHUD" aria-label="Hide controls" title="Hide controls">
+            <svg viewBox="0 0 24 24"><path d="M2 12Q12 -2 22 12Q12 26 2 12M3 3L21 21" /></svg>
+          </button>
+        </div>
+        <button
+          data-action="plan"
+          class="primary"
+          title="Edit plan (Esc)"
+          aria-label="Edit plan"
+          hidden
+        >
+          <svg><use href="#back" /></svg>Plan
+        </button>
+      </footer>
+      <button id="intro" hidden title="Dismiss objective">
+        <span></span><svg><use href="#cross" /></svg>
       </button>
-      <button id="fullscreen" title="Fullscreen" aria-label="Fullscreen">
-        <svg><use href="#fill-screen" /></svg>
-      </button>
+      <p id="feedback" hidden role="status"></p>
+      <section id="checklist" class="panel" hidden>
+        <h2>Objectives</h2>
+        <p class="objective">Drop <b id="goal">65%</b> of the track by 6 m</p>
+        <ul id="conditions"></ul>
+        <h2>Star targets</h2>
+        <ul id="targets"></ul>
+        <p id="resultDetail"></p>
+        <button
+          data-action="overlay"
+          title="Toggle objectives and protection markers"
+          aria-label="Toggle objective guides"
+        >
+          <svg><use href="#shield" /></svg> Show guides
+        </button>
+        <p class="records">
+          <span hidden id="expert"></span>Best <b id="best">—</b> ·
+          <span id="countLabel">Marked</span> <b id="count">0</b>
+        </p>
+      </section>
       <section id="preferences" class="panel" hidden>
+        <div class="zoom">
+          <button data-action="zoom" data-value="1.3" title="Zoom in" aria-label="Zoom in">
+            <svg><use href="#plus" /></svg>
+          </button>
+          <button data-action="zoom" data-value=".76923" title="Zoom out" aria-label="Zoom out">
+            <svg><use href="#minus" /></svg>
+          </button>
+        </div>
         <h2>Settings</h2>
+        <div id="more"></div>
         <a id="restart">↻ Restart level</a>
         <button data-action="fx" aria-pressed="true">Sound effects</button>
         <button data-action="ambient" aria-pressed="true">Ambience</button>
@@ -179,53 +295,72 @@
         <a class="credits" href="sounds/credits.txt" target="_blank" rel="noopener"
           >Sound credits</a
         >
-        <a href="../../"
+        <a title="Back to Arcade" href="../../"
           ><svg><use href="#back" /></svg> Back to Arcade</a
         >
       </section>
-    </nav>
-
-    <nav id="views" class="panel" aria-label="Inspection" hidden>
-      <button
-        data-action="view"
-        data-value="architecture"
-        title="Architectural view"
-        aria-label="Architectural view"
-      >
-        <svg><use href="#building" /></svg>Cutaway
-      </button>
-      <button
-        data-action="view"
-        data-value="structure"
-        title="Structural view"
-        aria-label="Structural view"
-      >
-        <svg><use href="#frame" /></svg>Structure
-      </button>
-      <button
-        data-action="overlay"
-        title="Toggle objectives and protection markers"
-        aria-label="Show objective guides"
-      >
-        <svg><use href="#shield" /></svg>Objectives
-      </button>
-    </nav>
-    <nav class="camera panel" aria-label="Camera">
-      <button data-action="zoom" data-value="1.3" title="Zoom in" aria-label="Zoom in">
-        <svg><use href="#plus" /></svg>
-      </button>
-      <button data-action="zoom" data-value=".76923" title="Zoom out" aria-label="Zoom out">
-        <svg><use href="#minus" /></svg>
-      </button>
-      <button data-action="home" title="Reset view (0)" aria-label="Reset view">
-        <svg><use href="#target" /></svg>
-      </button>
-    </nav>
-
-    <footer>
-      <p id="hint">
-        <svg><use href="#cursor" /></svg><span id="verb">Tap</span> a member to mark it for removal
-      </p>
+      <section id="sequence" aria-label="Intervention sequence" hidden>
+        <button data-action="stage" data-value="0"><b>1</b><small></small><span></span></button>
+        <button data-action="stage" data-value="1"><b>2</b><small></small><span></span></button>
+        <button data-action="stage" data-value="2"><b>3</b><small></small><span></span></button>
+        <button
+          id="timing"
+          aria-expanded="false"
+          aria-controls="delays"
+          aria-label="Adjust timing"
+          title="Adjust timing"
+        >
+          <svg><use href="#clock" /></svg>
+        </button>
+        <section id="delays" class="panel" hidden>
+          <h2>Cut sequence</h2>
+          <p>Choose a stage, then tap a member to assign or move it. Tap again to unmark.</p>
+          <div>
+            <label>Stage 1 → 2</label>
+            <button
+              data-action="delay"
+              data-value="0"
+              data-delta="-0.25"
+              aria-label="Shorten first delay"
+            >
+              <svg><use href="#minus" /></svg>
+            </button>
+            <output></output>
+            <button
+              data-action="delay"
+              data-value="0"
+              data-delta="0.25"
+              aria-label="Lengthen first delay"
+            >
+              <svg><use href="#plus" /></svg>
+            </button>
+          </div>
+          <div>
+            <label>Stage 2 → 3</label>
+            <button
+              data-action="delay"
+              data-value="1"
+              data-delta="-0.25"
+              aria-label="Shorten second delay"
+            >
+              <svg><use href="#minus" /></svg>
+            </button>
+            <output></output>
+            <button
+              data-action="delay"
+              data-value="1"
+              data-delta="0.25"
+              aria-label="Lengthen second delay"
+            >
+              <svg><use href="#plus" /></svg>
+            </button>
+          </div>
+          <button id="timed">Done</button>
+        </section>
+      </section>
+      <div id="legend" class="panel" hidden aria-label="Stress colors">
+        <span>Joint</span><span>Tension</span><span>Compression</span><span>Critical</span>
+      </div>
       <section class="panel" id="inspector" hidden aria-label="Member inspection">
         <output id="diagnostic" class="panel"></output>
         <div id="part">
@@ -241,146 +376,10 @@
           <svg><use href="#cross" /></svg>
         </button>
       </section>
-      <div id="dock" class="panel">
-        <section id="ledger" aria-label="Demolition plan">
-          <div>
-            <span>Cost <em>/ budget</em></span
-            ><b id="cost">$0</b> <small id="budget"></small>
-          </div>
-          <div><span>Expert</span><b id="expert"></b></div>
-          <div><span id="countLabel">Marked</span><b id="count">0</b></div>
-          <div>
-            <span
-              ><svg><use href="#cup" /></svg> Best</span
-            ><b id="best">—</b>
-          </div>
-        </section>
-        <section id="sequence" aria-label="Intervention sequence" hidden>
-          <button data-action="stage" data-value="0"><b>1</b><small></small><span></span></button>
-          <button data-action="stage" data-value="1"><b>2</b><small></small><span></span></button>
-          <button data-action="stage" data-value="2"><b>3</b><small></small><span></span></button>
-          <button
-            id="timing"
-            aria-expanded="false"
-            aria-controls="delays"
-            aria-label="Adjust timing"
-            title="Adjust timing"
-          >
-            <svg><use href="#clock" /></svg>
-          </button>
-          <section id="delays" class="panel" hidden>
-            <h2>Cut sequence</h2>
-            <p>Choose a stage, then tap a member to assign or move it. Tap again to unmark.</p>
-            <div>
-              <label>Stage 1 → 2</label>
-              <button
-                data-action="delay"
-                data-value="0"
-                data-delta="-0.25"
-                aria-label="Shorten first delay"
-              >
-                <svg><use href="#minus" /></svg>
-              </button>
-              <output></output>
-              <button
-                data-action="delay"
-                data-value="0"
-                data-delta="0.25"
-                aria-label="Lengthen first delay"
-              >
-                <svg><use href="#plus" /></svg>
-              </button>
-            </div>
-            <div>
-              <label>Stage 2 → 3</label>
-              <button
-                data-action="delay"
-                data-value="1"
-                data-delta="-0.25"
-                aria-label="Shorten second delay"
-              >
-                <svg><use href="#minus" /></svg>
-              </button>
-              <output></output>
-              <button
-                data-action="delay"
-                data-value="1"
-                data-delta="0.25"
-                aria-label="Lengthen second delay"
-              >
-                <svg><use href="#plus" /></svg>
-              </button>
-            </div>
-            <button id="timed">Done</button>
-          </section>
-        </section>
-        <div class="actions">
-          <button
-            data-action="stress"
-            aria-pressed="false"
-            title="Show stress (S)"
-            aria-label="Stress"
-          >
-            <svg><use href="#stress-meter" /></svg><span>Stress</span>
-          </button>
-          <div id="edit">
-            <button data-action="undo" title="Undo (Ctrl+Z)" aria-label="Undo">
-              <svg><use href="#undo-icon" /></svg>
-            </button>
-            <button data-action="redo" title="Redo (Ctrl+Shift+Z)" aria-label="Redo">
-              <svg><use href="#undo-icon" /></svg>
-            </button>
-            <button data-action="clear" title="Clear plan" aria-label="Clear plan">
-              <svg><use href="#bin" /></svg>
-            </button>
-          </div>
-          <button
-            data-action="run"
-            class="primary"
-            title="Run simulation (Space)"
-            aria-label="Run simulation"
-          >
-            <svg><use href="#play" /></svg>Run<span>&nbsp;simulation</span>
-          </button>
-          <div id="transport" hidden>
-            <button data-action="pause" title="Pause (Space)" aria-label="Pause">
-              <svg><use href="#pause-icon" /></svg>
-            </button>
-            <button data-action="step" title="Step forward (.)" aria-label="Step forward" disabled>
-              <svg><use href="#step-icon" /></svg>
-            </button>
-            <button
-              id="rate"
-              aria-expanded="false"
-              aria-controls="speeds"
-              aria-label="Simulation speed"
-              title="Simulation speed"
-            >
-              <b>1×</b><svg><use href="#caret" /></svg>
-            </button>
-            <div id="speeds" class="panel" hidden>
-              <button data-action="speed" data-value="2">2×</button>
-              <button data-action="speed" data-value="1">1×</button>
-              <button data-action="speed" data-value=".5">0.5×</button>
-              <button data-action="speed" data-value=".25">0.25×</button>
-              <button data-action="speed" data-value=".1">0.1×</button>
-            </div>
-            <button data-action="replay" title="Replay (R)" aria-label="Replay">
-              <svg><use href="#replay-icon" /></svg>
-            </button>
-          </div>
-          <button
-            data-action="plan"
-            class="primary"
-            title="Edit plan (Esc)"
-            aria-label="Edit plan"
-            hidden
-          >
-            <svg><use href="#back" /></svg>Plan
-          </button>
-        </div>
-      </div>
-    </footer>
+    </div>
+    <button id="restore" hidden aria-label="Show controls">
+      <svg><use href="#gear" /></svg>
+    </button>
     <script type="module" src="campaign.js"></script>
   </body>
 </html>

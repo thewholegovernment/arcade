@@ -27,7 +27,11 @@ export function controls(canvas, view, action, unlock) {
     const [a, b] = points.values()
     return Math.max(1, Math.hypot(a.x - b.x, a.y - b.y))
   }
-  const point = (e) => ({ x: e.clientX, y: e.clientY, touch: e.pointerType === 'touch' })
+  const point = (e) => ({
+    x: e.clientX - canvas.offsetLeft,
+    y: e.clientY - canvas.offsetTop,
+    touch: e.pointerType === 'touch',
+  })
   canvas.onpointerdown = (e) => {
     if (e.button !== 0) return
     unlock()
@@ -95,7 +99,7 @@ export function controls(canvas, view, action, unlock) {
   canvas.onwheel = (e) => {
     e.preventDefault()
     const delta = e.deltaY * (e.deltaMode ? 16 : 1)
-    view.magnify(Math.exp(-Math.max(-300, Math.min(delta, 300)) * 0.0016), e.clientX, e.clientY)
+    view.magnify(Math.exp(-Math.max(-300, Math.min(delta, 300)) * 0.0016), point(e).x, point(e).y)
     action('hover', null)
   }
   canvas.oncontextmenu = (e) => e.preventDefault()

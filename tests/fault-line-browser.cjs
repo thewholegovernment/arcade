@@ -1,7 +1,7 @@
 const assert = require('node:assert/strict')
 const { chromium } = require('playwright')
 const { level } = require('../games/fault-line/bridge.js')
-const { viewpoint } = require('../games/fault-line/camera.js')
+const { viewpoint, framing } = require('../games/fault-line/camera.js')
 const { frontZ } = require('../games/fault-line/trestle.js')
 const base = process.env.ARCADE_URL || 'http://127.0.0.1:3000/'
 const url = base + 'games/fault-line/'
@@ -40,12 +40,16 @@ async function mobile(browser, width, height) {
     await next(0)
   }
   const value = (selector) => p.textContent('#' + selector)
-  const scale = viewpoint({ clientWidth: width, clientHeight: height }).update(1)
+  const box = await p.locator('#scene').boundingBox()
+  const frame = framing(level)
+  const scale = viewpoint({ clientWidth: box.width, clientHeight: box.height }, frame).update(1)
   const mark = async (id) => {
     const b = level.members[id]
     await p.touchscreen.tap(
       width / 2 + b.x * scale,
-      height / 2 - scale * ((b.y - 12) * Math.cos(0.21) - frontZ(b) * Math.sin(0.21)),
+      box.y +
+        box.height / 2 -
+        scale * ((b.y - frame.y) * Math.cos(0.21) - frontZ(b) * Math.sin(0.21)),
     )
     await next(0)
   }
@@ -156,6 +160,7 @@ async function desktop(browser) {
   await p.keyboard.press('Escape')
   await p.waitForSelector('#edit')
   assert.equal(await p.textContent('#count'), '1')
+  await p.click('#settings')
   await p.click('a[title="Back to Arcade"]')
   await p.waitForURL(base)
   assert.deepEqual(errors, [])

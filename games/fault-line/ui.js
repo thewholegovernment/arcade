@@ -9,13 +9,18 @@ function menu(button, panel) {
   }
   button.onclick = () => show(panel.hidden)
   document.addEventListener('pointerdown', (event) => {
-    if (!panel.hidden && !button.contains(event.target) && !panel.contains(event.target))
+    if (
+      !button.hidden &&
+      !panel.hidden &&
+      !button.contains(event.target) &&
+      !panel.contains(event.target)
+    )
       show(false)
   })
   document.addEventListener(
     'keydown',
     (event) => {
-      if (!panel.hidden && event.key === 'Escape') {
+      if (!button.hidden && !panel.hidden && event.key === 'Escape') {
         event.stopPropagation()
         show(false)
         button.focus({ preventScroll: true })
@@ -127,12 +132,12 @@ function objectives() {
   const goalButton = find('#goals'),
     tally = find('#tally'),
     note = find('#feedback'),
-    brief = find('.objective')
+    detail = find('#resultDetail')
   const checklist = find('#checklist')
   const close = menu(goalButton, checklist)
   const requirements = find('#conditions')
   const targets = find('#targets')
-  let level, oldSummary, oldText, single
+  let level, oldSummary, oldText, single, timer
   function update(state, sim) {
     if (!level) {
       level = state.world.level
@@ -157,7 +162,8 @@ function objectives() {
       oldText = text
       note.textContent = text
       note.hidden = !text
-      brief.hidden = !!text
+      clearTimeout(timer)
+      if (text) timer = setTimeout(() => (note.hidden = true), 4500)
     }
     const summary = met + '/' + checks.length
     const type = failed ? 'failed' : state.success ? 'passed' : sim ? 'running' : ''
@@ -167,6 +173,10 @@ function objectives() {
       document.body.dataset.outcome = type
     }
     if (checklist.hidden) return
+    const status = state.success
+      ? '★'.repeat(state.stars) + ' Completed for ' + cash(state.cost)
+      : text
+    if (detail.textContent !== status) detail.textContent = status
     while (requirements.children.length < checks.length)
       requirements.append(document.createElement('li'))
     checks.forEach(({ ok, label, reason, value, culprit }, i) => {
@@ -204,7 +214,8 @@ function objectives() {
 function timeline() {
   const container = find('#sequence')
   if (!document.body.classList.contains('sequential')) return null
-  container.hidden = false
+  const toggle = find('#stages')
+  const collapse = menu(toggle, container)
   find('#stageHelp').hidden = false
   const buttons = [...container.querySelectorAll('[data-action=stage]')]
   const rows = [...container.querySelectorAll('#delays div')]
@@ -213,7 +224,12 @@ function timeline() {
   let oldPlan, oldMode, oldActive
   const counts = [0, 0, 0]
   return (state, sim) => {
-    if (sim !== oldMode) close()
+    if (sim !== oldMode) {
+      close()
+      collapse()
+    }
+    toggle.hidden = sim
+    toggle.querySelector('sup').textContent = state.stage + 1
     const times = state.stageTimes
     if (oldPlan !== state.stages) {
       counts.fill(0)
@@ -251,16 +267,60 @@ export function createUI(action) {
   const checks = objectives()
   const stages = timeline()
   const views = find('#views')
-  if (document.body.classList.contains('building')) {
-    views.hidden = false
-    views.insertBefore(control('stress'), control('overlay'))
+  const building = document.body.classList.contains('building')
+  const viewButton = find('#viewMenu')
+
+  control('overlay').hidden = !building
+  const closeViews = menu(viewButton, views)
+  const strip = find('#strip')
+  const more = find('#more')
+  const home = control('home')
+  function arrange() {
+    // Reserve room for the widest playback and planning states, even before marking.
+    if (find('#hud').hidden) return
+    const room = strip.parentElement.clientWidth - (find('#dock').offsetTop === 0 ? 348 : 0)
+    const compact = building && room < 525
+    viewButton.hidden = !compact
+    views.classList.toggle('popup', compact)
+    closeViews()
+    views.hidden = compact
+    for (const [id, before, minimum] of [
+      ['previous', 'h1', 455],
+      ['next', '#goals', 455],
+      ['fullscreen', null, 395],
+    ]) {
+      const item = find('#' + id)
+      if (room < minimum) more.append(item)
+      else strip.insertBefore(item, before ? find(before) : null)
+    }
+    if (room < 274) more.append(home)
+    else strip.insertBefore(home, find('#settings'))
   }
+  arrange()
+  addEventListener('resize', arrange)
+  views.addEventListener('click', () => {
+    if (!viewButton.hidden) closeViews()
+  })
+  const intro = find('#intro')
+  function dismiss() {
+    intro.hidden = true
+  }
+  document.addEventListener('pointerdown', dismiss, { once: true })
+  document.addEventListener('keydown', dismiss, { once: true })
+  intro.onclick = dismiss
+  function cinema(on) {
+    document.body.classList.toggle('cinema', on)
+    find('#hud').hidden = on
+    find('#restore').hidden = !on
+    window.dispatchEvent(new Event('resize'))
+  }
+  find('#hideHUD').onclick = () => cinema(true)
+  find('#restore').onclick = () => cinema(false)
   setupFullscreen()
   const closeSettings = menu(find('#settings'), find('#preferences'))
   const hideSpeeds = menu(find('#rate'), find('#speeds'))
   const choices = [...document.querySelectorAll('[data-action=speed]')]
-  const hint = find('#hint')
-  if (matchMedia('(pointer:fine)').matches) find('#verb').textContent = 'Click'
+
   for (const button of document.querySelectorAll('[data-action]')) {
     const { action: name, value } = button.dataset
     button.onclick = (event) => {
@@ -280,10 +340,19 @@ export function createUI(action) {
   const progress = find('#progress')
   const progressFill = find('#progressFill')
   const pause = control('pause')
-  let learned = false
+
   return (state) => {
     const sim = state.mode === 'sim'
     if (previous.mode !== state.mode) {
+      if (!previous.mode) {
+        const l = state.world.level
+        intro.querySelector('span').textContent =
+          l.conditions?.map((c) => c.label).join(' · ') ?? l.description
+        intro.hidden = false
+        setTimeout(dismiss, 3000)
+      } else dismiss()
+      if (!sim && find('#hud').hidden) cinema(false)
+      find('#ledger').hidden = sim
       checks.close()
       previous.mode = state.mode
       document.body.dataset.mode = state.mode
@@ -301,6 +370,10 @@ export function createUI(action) {
     stages?.(state, sim)
     if (previous.view !== state.view) {
       previous.view = state.view
+      find('#viewMenu use').setAttribute(
+        'href',
+        state.stress ? '#stress-meter' : state.view === 'structure' ? '#frame' : '#building',
+      )
       document.body.dataset.view = state.view
       for (const button of views.querySelectorAll('[data-action=view]'))
         button.setAttribute('aria-pressed', button.dataset.value === state.view)
@@ -330,7 +403,6 @@ export function createUI(action) {
       previous.count = state.count
       find('#count').textContent = state.count
       control('clear').disabled = state.count === 0
-      if (state.count > 0) learned = true
     }
     if (previous.canUndo !== state.canUndo) {
       previous.canUndo = state.canUndo
@@ -341,6 +413,9 @@ export function createUI(action) {
       control('redo').disabled = !state.canRedo
     }
     if (previous.stress !== state.stress) {
+      clearTimeout(previous.legendTimer)
+      if (state.stress)
+        previous.legendTimer = setTimeout(() => (find('#legend').hidden = true), 3200)
       previous.stress = state.stress
       control('stress').setAttribute('aria-pressed', state.stress)
       control('stress').title = state.stress ? 'Hide stress (S)' : 'Show stress (S)'
@@ -385,8 +460,7 @@ export function createUI(action) {
         control('step').disabled = !state.paused
       }
     }
-    const hideHint = sim || learned || !!state.inspect
-    if (hint.hidden !== hideHint) hint.hidden = hideHint
+
     inspect(state.inspect, stages && state.stages.get(state.inspect?.id))
   }
 }
