@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#214943" />
+    <title>FAULT LINE · Pine River Trestle</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect fill='%23fff5dd' width='48' height='48' rx='10'/%3E%3Cpath fill='%231e4741' d='M2 38 22 8l7 10-9 8 5 1-10 11zm17 0 12-14-4-1 5-4 14 19Z'/%3E%3Ccircle fill='%23ed652e' cx='36' cy='11' r='6'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <canvas
+      id="scene"
+      aria-label="Pine River Trestle. Tap a member to mark it for removal. Drag to pan and pinch or scroll to zoom."
+    ></canvas>
+    <svg xmlns="http://www.w3.org/2000/svg" class="glyphs" aria-hidden="true">
+      <symbol id="gear" viewBox="0 0 24 24">
+        <path
+          d="m9 4 .6-2h4.8l.6 2 2 1.2 2.1-.5 2.3 4-1.6 1.6v3.4l1.6 1.6-2.3 4-2.1-.5-2 1.2-.6 2H9.6L9 20l-2-1.2-2.1.5-2.3-4 1.6-1.6v-3.4L2.6 8.7l2.3-4 2.1.5Z"
+        />
+        <circle cx="12" cy="12" r="3.5" />
+      </symbol>
+      <symbol id="fill-screen" viewBox="0 0 24 24">
+        <path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5" />
+      </symbol>
+      <symbol id="shrink-screen" viewBox="0 0 24 24">
+        <path d="M4 9h5V4m6 0v5h5M4 15h5v5m6 0v-5h5" />
+      </symbol>
+      <symbol id="back" viewBox="0 0 24 24"><path d="M4 12h16m-9-7-7 7 7 7" /></symbol>
+      <symbol id="cross" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6" /></symbol>
+      <symbol id="minus" viewBox="0 0 24 24"><path d="M5 12h14" /></symbol>
+      <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14m-7-7v14" /></symbol>
+      <symbol id="target" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="7.5" />
+        <circle cx="12" cy="12" r="2.6" />
+        <path d="M12 2v3m0 14v3M2 12h3m14 0h3" />
+      </symbol>
+      <symbol id="stress-meter" viewBox="0 0 24 24">
+        <path d="M4 18a10 10 0 1 1 16 0H4Z" />
+        <path d="m12 14 5-6M6 11l1 .5M9 7l.5 1M13 6v1" />
+        <circle cx="12" cy="14" r="1" />
+      </symbol>
+      <symbol id="undo-icon" viewBox="0 0 24 24">
+        <path d="M9 4 3 10l6 6M4 10h10c4.1 0 6.5 2.1 6.5 6.2V20" />
+      </symbol>
+      <symbol id="bin" viewBox="0 0 24 24">
+        <path d="M3 6h18M5 7l1 14h12l1-14m-10-1V3h6v3m-5 4v7m4-7v7" />
+      </symbol>
+      <symbol id="play" viewBox="0 0 24 24">
+        <path d="M6.5 4v16l13-8z" fill="currentColor" stroke-width="2.8" />
+      </symbol>
+      <symbol id="pause-icon" viewBox="0 0 24 24">
+        <path d="M8 5v14m8-14v14" stroke-width="4.4" />
+      </symbol>
+      <symbol id="step-icon" viewBox="0 0 24 24">
+        <path d="M5 5v14l10-7Z" fill="currentColor" />
+        <path d="M19 5v14" stroke-width="2.8" />
+      </symbol>
+      <symbol id="replay-icon" viewBox="0 0 24 24">
+        <path d="M4 9a8.5 8.5 0 1 1 .5 7M3 4v6h6" />
+      </symbol>
+      <symbol id="caret" viewBox="0 0 24 24"><path d="m5 15 7-7 7 7" /></symbol>
+      <symbol id="cup" viewBox="0 0 24 24">
+        <path d="M6 4h12v6a6 6 0 1 1-12 0Zm0 2H2q0 7 5 6m11-6h4q0 7-5 6m-5 4v5m-4 0h8" />
+      </symbol>
+      <symbol id="cursor" viewBox="0 0 24 24">
+        <path d="m4 3 16.5 8-7 2.5-3 7Z" fill="currentColor" />
+      </symbol>
+      <symbol id="beam" viewBox="0 0 24 24">
+        <path d="m2 15 12-12h7v7L9 22H2zm0 0h7v7m0-7L21 3" />
+      </symbol>
+    </svg>
+    <header class="brief panel">
+      <a
+        class="brand"
+        href="../../"
+        title="Back to Arcade"
+        aria-label="Fault Line · Back to Arcade"
+      >
+        <svg viewBox="0 0 260 48" aria-hidden="true">
+          <circle cx="40" cy="11" r="9" fill="#f87537" />
+          <path d="M0 42 24 6l8 12-11 11 7 .2L14 42Zm19 0 15-16-6-1 8-6 16 23Z" />
+          <path
+            fill-rule="evenodd"
+            d="M65 10h18v6H72v5h8v6h-8v11h-7Zm23 0h10l7 28h-7l-1-5h-8l-1 5h-7Zm5 5-2.8 12h5.6Zm13-5h7v20l2 2h3l2-2V10h7v23l-5 5h-11l-5-5Zm25 0h7v22h10v6h-17Zm13 0h21v6h-7v22h-7V16h-7Zm34 0h7v22h10v6h-17Zm20 0h7v28h-7Zm11 0h7l8 15V10h7v28h-7l-8-15v15h-7Zm26 0h19v6h-12v5h10v6h-10v5h12v6h-19Z"
+          />
+        </svg>
+      </a>
+      <div class="spec">
+        <h1>Pine River Trestle</h1>
+        <p class="objective">Drop <b id="goal">65%</b> of the track by 6 m</p>
+      </div>
+      <div id="outcome" hidden>
+        <div id="progressTrack"><div id="progressFill"></div></div>
+        <span id="progress">0%</span><span id="complete" hidden role="status">Goal met</span>
+      </div>
+      <div id="legend" class="panel" hidden aria-label="Stress colors">
+        <span>Low</span><span>Tension</span><span>Compression</span><span>Critical</span>
+      </div>
+    </header>
+
+    <nav class="system panel" aria-label="Game settings">
+      <button
+        id="settings"
+        title="Settings"
+        aria-label="Settings"
+        aria-expanded="false"
+        aria-controls="preferences"
+      >
+        <svg><use href="#gear" /></svg>
+      </button>
+      <button id="fullscreen" title="Fullscreen" aria-label="Fullscreen">
+        <svg><use href="#fill-screen" /></svg>
+      </button>
+      <section id="preferences" class="panel" hidden>
+        <h2>Settings</h2>
+        <button data-action="fx" aria-pressed="true">Sound effects</button>
+        <button data-action="ambient" aria-pressed="true">Ambience</button>
+        <p>Mark bridge members to remove, then run the simulation. Try to stay within budget.</p>
+        <p>Hover or press and hold to inspect. Drag to pan. Pinch or scroll to zoom.</p>
+        <a class="credits" href="sounds/credits.txt" target="_blank" rel="noopener"
+          >Sound credits</a
+        >
+        <a href="../../"
+          ><svg><use href="#back" /></svg> Back to Arcade</a
+        >
+      </section>
+    </nav>
+
+    <nav class="camera panel" aria-label="Camera">
+      <button data-action="zoom" data-value="1.3" title="Zoom in" aria-label="Zoom in">
+        <svg><use href="#plus" /></svg>
+      </button>
+      <button data-action="zoom" data-value=".76923" title="Zoom out" aria-label="Zoom out">
+        <svg><use href="#minus" /></svg>
+      </button>
+      <button data-action="home" title="Reset view (0)" aria-label="Reset view">
+        <svg><use href="#target" /></svg>
+      </button>
+    </nav>
+
+    <footer>
+      <p id="hint">
+        <svg><use href="#cursor" /></svg><span id="verb">Tap</span> a member to mark it for removal
+      </p>
+      <section class="panel" id="inspector" hidden aria-label="Member inspection">
+        <div id="part">
+          <svg><use href="#beam" /></svg>
+          <div><b id="partName"></b><span id="partDetail"></span></div>
+        </div>
+        <div>
+          <span>Capacity used</span><b id="usage"></b><i id="bar"><i></i></i>
+        </div>
+        <div><span id="loadType">Axial</span><b id="load"></b></div>
+        <div><span>Bending</span><b id="bending"></b></div>
+        <button data-action="dismiss" title="Dismiss" aria-label="Dismiss inspector">
+          <svg><use href="#cross" /></svg>
+        </button>
+      </section>
+      <div id="dock" class="panel">
+        <section id="ledger" aria-label="Demolition plan">
+          <div>
+            <span>Cost <em>/ budget</em></span
+            ><b id="cost">$0</b> <small id="budget"></small>
+          </div>
+          <div><span id="countLabel">Marked</span><b id="count">0</b></div>
+          <div>
+            <span
+              ><svg><use href="#cup" /></svg> Best</span
+            ><b id="best">—</b>
+          </div>
+        </section>
+        <div class="actions">
+          <button
+            data-action="stress"
+            aria-pressed="false"
+            title="Show stress (S)"
+            aria-label="Stress"
+          >
+            <svg><use href="#stress-meter" /></svg><span>Stress</span>
+          </button>
+          <div id="edit">
+            <button data-action="undo" title="Undo (Ctrl+Z)" aria-label="Undo">
+              <svg><use href="#undo-icon" /></svg>
+            </button>
+            <button data-action="redo" title="Redo (Ctrl+Shift+Z)" aria-label="Redo">
+              <svg><use href="#undo-icon" /></svg>
+            </button>
+            <button data-action="clear" title="Clear plan" aria-label="Clear plan">
+              <svg><use href="#bin" /></svg>
+            </button>
+          </div>
+          <button
+            data-action="run"
+            class="primary"
+            title="Run simulation (Space)"
+            aria-label="Run simulation"
+          >
+            <svg><use href="#play" /></svg>Run<span>&nbsp;simulation</span>
+          </button>
+          <div id="transport" hidden>
+            <button data-action="pause" title="Pause (Space)" aria-label="Pause">
+              <svg><use href="#pause-icon" /></svg>
+            </button>
+            <button data-action="step" title="Step forward (.)" aria-label="Step forward" disabled>
+              <svg><use href="#step-icon" /></svg>
+            </button>
+            <button
+              id="rate"
+              aria-expanded="false"
+              aria-controls="speeds"
+              aria-label="Simulation speed"
+              title="Simulation speed"
+            >
+              <b>1×</b><svg><use href="#caret" /></svg>
+            </button>
+            <div id="speeds" class="panel" hidden>
+              <button data-action="speed" data-value="2">2×</button>
+              <button data-action="speed" data-value="1">1×</button>
+              <button data-action="speed" data-value=".5">0.5×</button>
+              <button data-action="speed" data-value=".25">0.25×</button>
+              <button data-action="speed" data-value=".1">0.1×</button>
+            </div>
+            <button data-action="replay" title="Replay (R)" aria-label="Replay">
+              <svg><use href="#replay-icon" /></svg>
+            </button>
+          </div>
+          <button
+            data-action="plan"
+            class="primary"
+            title="Edit plan (Esc)"
+            aria-label="Edit plan"
+            hidden
+          >
+            <svg><use href="#back" /></svg>Plan
+          </button>
+        </div>
+      </div>
+    </footer>
+    <script type="module" src="game.js"></script>
+  </body>
+</html>

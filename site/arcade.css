@@ -99,7 +99,7 @@ h1 {
 }
 .games {
   display: grid;
-  grid-template-columns: repeat(8, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   width: min(92vw, 1380px);
   gap: clamp(14px, 1.4vw, 24px);
 }
@@ -119,14 +119,6 @@ a {
   transition:
     transform 0.25s,
     box-shadow 0.25s;
-}
-@media (min-width: 600px) {
-  .games a {
-    grid-column: span 2;
-  }
-  .games a:nth-child(5) {
-    grid-column: 2 / span 2;
-  }
 }
 .zeno {
   --accent: #8cf7ff;
@@ -152,6 +144,14 @@ a {
   --accent: #ff94c8;
   --tint: #1a0c26;
 }
+.fault-line {
+  --accent: #ffab61;
+  --tint: #182823;
+}
+.fault-line::before {
+  background: linear-gradient(transparent 28%, #14272082 54%, #111e1d 95%);
+}
+.fault-line h2,
 .afterimage h2 {
   font-size: 10.9cqw;
   letter-spacing: 0.045em;
@@ -320,25 +320,8 @@ kbd:last-child {
     gap: 2.8vw;
   }
   a {
-    aspect-ratio: 1;
+    aspect-ratio: 1.08;
     border-radius: 17px;
-  }
-  .orbit {
-    grid-column: span 2;
-    aspect-ratio: 3.5;
-    padding: 3.2%;
-  }
-  .orbit img {
-    object-position: center 43%;
-  }
-  .orbit .play {
-    width: 9.6%;
-  }
-  .orbit h2 {
-    font-size: 5.9cqw;
-  }
-  .orbit div span {
-    font-size: clamp(11px, 3.3cqw, 14px);
   }
   button {
     font-size: 13px;

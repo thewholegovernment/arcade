@@ -60,3 +60,6 @@ jobs:
           curl -fsSL --retry 5 --retry-all-errors "${BASE%/}/games/afterimage/" | grep -F 'src="game.js"'
           curl -fsSL --retry 5 --retry-all-errors "${BASE%/}/games/afterimage/motion.js" | grep -F 'export function move'
           curl -fsSL --retry 5 --retry-all-errors "${BASE%/}/games/afterimage/effects.js" | grep -F 'export function sound'
+          curl -fsSL --retry 5 --retry-all-errors "${BASE%/}/games/fault-line/" | grep -F 'name="robots" content="noindex, nofollow"'
+          curl -fsSL --retry 5 --retry-all-errors "${BASE%/}/games/fault-line/physics.js" | grep -F 'export function step'
+          curl -fsSL --retry 5 --retry-all-errors "${BASE%/}/games/fault-line/panorama.webp" -o /dev/null

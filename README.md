@@ -1,12 +1,30 @@
 # Arcade
 
-[Play the arcade](https://thewholegovernment.github.io/arcade/) · [ZENO](https://thewholegovernment.github.io/arcade/zeno/) · [FLUX](https://thewholegovernment.github.io/arcade/games/flux/) · [TENSION](https://thewholegovernment.github.io/arcade/games/tension/) · [PERIAPSIS](https://thewholegovernment.github.io/arcade/games/periapsis/) · [SPIRAL](https://thewholegovernment.github.io/arcade/games/spiral/) · [AFTERIMAGE](https://thewholegovernment.github.io/arcade/games/afterimage/) · [Orbit](https://thewholegovernment.github.io/orbit-game/)
+[Play the arcade](https://thewholegovernment.github.io/arcade/) · [ZENO](https://thewholegovernment.github.io/arcade/zeno/) · [FLUX](https://thewholegovernment.github.io/arcade/games/flux/) · [TENSION](https://thewholegovernment.github.io/arcade/games/tension/) · [PERIAPSIS](https://thewholegovernment.github.io/arcade/games/periapsis/) · [SPIRAL](https://thewholegovernment.github.io/arcade/games/spiral/) · [AFTERIMAGE](https://thewholegovernment.github.io/arcade/games/afterimage/) · [FAULT LINE](https://thewholegovernment.github.io/arcade/games/fault-line/) · [Orbit](https://thewholegovernment.github.io/orbit-game/)
 
 The arcade is a collection of small static browser games. Give each game a directory under `site/` with its own `index.html`. Use relative asset URLs and add a card to `site/index.html`. Orbit lives in a separate repository.
 
 ## Run locally
 
 Serve `site/` with `python3 -m http.server 3000 --directory site` or `npm start`. Open the server root to choose a game. There is no compilation step. The browser needs no external assets, runtime packages, accounts or keys.
+
+## FAULT LINE
+
+[Play Pine River Trestle](https://thewholegovernment.github.io/arcade/games/fault-line/) in landscape. Mark individual timbers and rails, then **Run simulation**. Drop at least 65% of the railway by 6 metres. The $1,250 budget is a target. Spend as much as you like to explore, then try to beat your lowest successful cost. A cut affects the matching member on both faces of the bridge.
+
+| Action | Control |
+| --- | --- |
+| Mark or unmark a cut | Click or tap in planning mode |
+| Inspect without cutting | Hover, hold a finger still or tap during simulation |
+| Move the camera | Drag, wheel or pinch. Press **0** to reset. |
+| Undo or redo | **Ctrl/Cmd + Z** or **Ctrl/Cmd + Shift + Z** |
+| Stress view | **S**. Blue indicates tension, orange compression and red high utilization. |
+| Run, pause or resume | **Space** |
+| Single physics step while paused | **.** |
+| Replay the current attempt | **R** |
+| Restore the bridge with the same marks and camera | **Esc** |
+
+The settings menu has independent controls for river ambience and effects. The [model notes](docs/fault-line.md) cover load transfer, scoring, simplifications, reproduction and licenses. The site uses the same relative directory link as the other games.
 
 ## AFTERIMAGE
 
@@ -133,6 +151,8 @@ npm run test:browser
 ```
 
 To use an existing installation, skip the browser download and set `CHROMIUM` to the executable path. Set `ARCADE_URL` with a trailing slash to test another server. The mobile checks send touch events to Chromium using a controlled animation clock. The desktop check plays in real time.
+
+Every HTML document served by Arcade includes a robots meta tag requesting `noindex, nofollow`. Crawlers need access to the page to read that request. The public GitHub repository and separate Orbit host control their own indexing. `tests/indexing.test.js` checks new HTML pages.
 
 The Pages workflow checks pushes to `main` and publishes only `site/` after the tests pass. Select **GitHub Actions** as the publishing source in the repository’s Pages settings.
 

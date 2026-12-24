@@ -1,0 +1,38 @@
+FAULT LINE · Sound credits
+
+These recordings come from Minetest Game. Each has been converted to mono
+MP3 for browser playback. The files retain their individual licenses.
+
+Source tree and original attribution records
+https://github.com/luanti-org/minetest_game/tree/2617ea9081882955f16a98bb0298fab656e351eb/mods/default
+https://github.com/luanti-org/minetest_game/tree/2617ea9081882955f16a98bb0298fab656e351eb/mods/env_sounds
+
+Creative Commons CC0 1.0 Universal
+https://creativecommons.org/publicdomain/zero/1.0/
+
+  timber.mp3 and timber2.mp3
+    Sheyvan, default_dig_choppy.1.ogg and default_dig_choppy.2.ogg
+    https://freesound.org/people/Sheyvan/sounds/476113/
+
+  snap.mp3
+    blukotek, default_dig_snappy.ogg
+    https://freesound.org/people/blukotek/sounds/251660/
+
+  metal.mp3
+    Iwan Gabovitch (qubodup), default_dug_metal.1.ogg
+    https://opengameart.org/users/qubodup
+
+  river.mp3
+    Yuval, env_sounds_water.1.ogg, trimmed and crossfaded for looping
+    https://freesound.org/people/Yuval/sounds/197023/
+
+Creative Commons Attribution 3.0 Unported
+https://creativecommons.org/licenses/by/3.0/
+
+  ground.mp3
+    Benboncan, default_dig_cracky.1.ogg
+    https://freesound.org/people/Benboncan/sounds/71823/
+
+  splash.mp3
+    AGFX, default_water_footstep.1.ogg, trimmed with a short fade-in
+    https://freesound.org/people/AGFX/packs/1253/
