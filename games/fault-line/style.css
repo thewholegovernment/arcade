@@ -2104,7 +2104,7 @@ body:has(#delays:not([hidden])) #hint {
   .building #hint {
     display: none;
   }
-  .building .brief, .building .system {
+  .building[data-mode='plan'] .brief, .building .system {
     padding-block: 4px;
   }
   .building #inspector {
@@ -2130,7 +2130,7 @@ body:has(#delays:not([hidden])) #hint {
     left: var(--left);
     transform: none;
   }
-  .building[data-view='architecture']:has(#inspector:not([hidden])) .brief {
+  .building[data-view='architecture'][data-mode='plan']:has(#inspector:not([hidden])) .brief {
     visibility: hidden;
   }
 }
