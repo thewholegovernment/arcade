@@ -57,3 +57,6 @@ jobs:
           curl -fsSL --retry 5 --retry-all-errors "${BASE%/}/games/periapsis/flight.js" | grep -F 'export function fly'
           curl -fsSL --retry 5 --retry-all-errors "${BASE%/}/games/spiral/" | grep -F 'src="game.js"'
           curl -fsSL --retry 5 --retry-all-errors "${BASE%/}/games/spiral/physics.js" | grep -F 'export function move'
+          curl -fsSL --retry 5 --retry-all-errors "${BASE%/}/games/afterimage/" | grep -F 'src="game.js"'
+          curl -fsSL --retry 5 --retry-all-errors "${BASE%/}/games/afterimage/motion.js" | grep -F 'export function move'
+          curl -fsSL --retry 5 --retry-all-errors "${BASE%/}/games/afterimage/effects.js" | grep -F 'export function sound'

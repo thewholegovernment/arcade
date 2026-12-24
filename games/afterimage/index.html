@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no"
+    />
+    <meta name="theme-color" content="#040610" />
+    <title>AFTERIMAGE · Arcade</title>
+    <link rel="icon" href="mark.svg" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body data-screen="title">
+    <svg width="0" height="0" style="position: absolute" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="loud" viewBox="0 0 24 24">
+        <path d="M3 9h4l5-4v14l-5-4H3Zm13 0q3 3 0 6m3-9q6 6 0 12" />
+      </symbol>
+      <symbol id="quiet" viewBox="0 0 24 24">
+        <path d="M3 9h4l5-4v14l-5-4H3Zm13 1 5 5m0-5-5 5" />
+      </symbol>
+      <symbol id="full" viewBox="0 0 24 24">
+        <path d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5" />
+      </symbol>
+      <symbol id="exit" viewBox="0 0 24 24">
+        <path d="M9 4v5H4m11-5v5h5M4 15h5v5m6 0v-5h5" />
+      </symbol>
+      <symbol id="cup" viewBox="0 0 24 24">
+        <path d="M6 4h12v5a6 6 0 0 1-12 0zm0 2H2q0 7 5 6m11-6h4q0 7-5 6m-5 3v5m-4 0h8" />
+      </symbol>
+    </svg>
+    <div id="arena"></div>
+    <canvas
+      id="scene"
+      aria-label="Hold to turn clockwise. Release to turn counterclockwise. Use a finger, mouse or Space."
+    ></canvas>
+    <main>
+      <nav>
+        <a aria-label="Back to Arcade" href="../../"
+          ><svg viewBox="0 0 24 24"><path d="m10 5-7 7 7 7M4 12h17" /></svg> Arcade</a
+        >
+        <button id="sound" aria-label="Mute">
+          <svg><use href="#loud" /></svg>
+        </button>
+        <button id="fullButton" aria-label="Fullscreen">
+          <svg><use href="#full" /></svg>
+        </button>
+      </nav>
+
+      <section id="title">
+        <h1>
+          <svg viewBox="0 0 742 102" role="img" aria-label="AFTERIMAGE">
+            <defs>
+              <g
+                id="word"
+                stroke-width="12"
+                stroke-linejoin="round"
+                stroke-linecap="square"
+                transform="translate(22,11) skewX(-10)"
+              >
+                <path id="a" d="M1 71L28 4H37L63 71M16 48H49" />
+                <path d="M83 71V4H129M83 37H119M151 4H205M178 4V71" />
+                <path id="e" d="M274 4H226V71H274M226 37H264" />
+                <path
+                  d="M300 71V4H333Q353 4 353 22T334 40H301M330 40L354 71M380 4V71M410 71V4H414L443 49L472 4H476V71"
+                />
+                <use href="#a" x="497" />
+                <path
+                  d="M630 12Q624 3 608 3H602Q577 3 577 31V46Q577 72 602 72H607Q630 72 630 51V40H609"
+                />
+                <use href="#e" x="430" />
+              </g>
+            </defs>
+            <use href="#word" stroke="#13dafe" x="-6" y="-1" opacity=".56" />
+            <use href="#word" stroke="#ff3288" x="7" y="2" opacity=".66" />
+            <use href="#word" stroke="#fffaff" />
+          </svg>
+        </h1>
+        <p class="tagline">Survive yourself</p>
+        <div id="launch">
+          <button class="action" id="start">
+            <svg viewBox="0 0 24 24"><path d="M5 19A9 9 0 1 1 21 11M15 10L21 12L23 6" /></svg
+            ><span>Hold to turn right</span>
+          </button>
+          <p id="release">Release to turn left</p>
+          <p id="record">
+            <svg><use href="#cup" /></svg>Best <strong>0.00 s</strong>
+          </p>
+        </div>
+      </section>
+      <header hidden>
+        <div><output id="score" aria-live="off">0.00</output><small>s</small></div>
+        <div id="best">Best <b>0.00 s</b></div>
+        <div id="copies" aria-label="Afterimages">
+          <svg viewBox="0 0 30 20">
+            <circle cx="9" cy="10" r="7" opacity=".4" />
+            <circle cx="15" cy="10" r="7" opacity=".65" />
+            <circle cx="21" cy="10" r="7" /></svg
+          ><span>0</span>
+        </div>
+        <button id="pause" aria-label="Pause">
+          <svg viewBox="0 0 24 24"><path stroke-width="3" d="M8 5v14m8-14v14" /></svg>
+        </button>
+      </header>
+      <section id="hud" hidden>
+        <p id="hint" aria-live="polite">Your past is now an obstacle</p>
+      </section>
+      <section id="paused" hidden>
+        <h2>Paused</h2>
+        <button id="resume" class="action">Resume</button>
+        <button id="restart">Restart</button>
+        <button class="home">Title screen</button>
+      </section>
+      <section id="over" hidden aria-live="polite">
+        <div id="result">
+          <p id="cause">Killed by yourself from <strong></strong> ago</p>
+          <h2><span id="final"></span><small>s</small></h2>
+          <p id="stats">
+            Best <b id="high"></b><i></i><span id="total"></span><span id="gems"></span>
+          </p>
+          <button id="retry" class="action">
+            <svg viewBox="0 0 24 24"><path d="M4 10a8.4 8.4 0 1 1 1.4 7M4 4v6h6" /></svg>Tap to
+            retry
+          </button>
+          <button class="home">Title screen</button>
+        </div>
+      </section>
+    </main>
+    <script src="game.js" type="module"></script>
+  </body>
+</html>

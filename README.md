@@ -1,12 +1,37 @@
 # Arcade
 
-[Play the arcade](https://thewholegovernment.github.io/arcade/) · [ZENO](https://thewholegovernment.github.io/arcade/zeno/) · [FLUX](https://thewholegovernment.github.io/arcade/games/flux/) · [TENSION](https://thewholegovernment.github.io/arcade/games/tension/) · [PERIAPSIS](https://thewholegovernment.github.io/arcade/games/periapsis/) · [SPIRAL](https://thewholegovernment.github.io/arcade/games/spiral/) · [Orbit](https://thewholegovernment.github.io/orbit-game/)
+[Play the arcade](https://thewholegovernment.github.io/arcade/) · [ZENO](https://thewholegovernment.github.io/arcade/zeno/) · [FLUX](https://thewholegovernment.github.io/arcade/games/flux/) · [TENSION](https://thewholegovernment.github.io/arcade/games/tension/) · [PERIAPSIS](https://thewholegovernment.github.io/arcade/games/periapsis/) · [SPIRAL](https://thewholegovernment.github.io/arcade/games/spiral/) · [AFTERIMAGE](https://thewholegovernment.github.io/arcade/games/afterimage/) · [Orbit](https://thewholegovernment.github.io/orbit-game/)
 
 The arcade is a collection of small static browser games. Give each game a directory under `site/` with its own `index.html`. Use relative asset URLs and add a card to `site/index.html`. Orbit lives in a separate repository.
 
 ## Run locally
 
 Serve `site/` with `python3 -m http.server 3000 --directory site` or `npm start`. Open the server root to choose a game. There is no compilation step. The browser needs no external assets, runtime packages, accounts or keys.
+
+## AFTERIMAGE
+
+[Survive yourself](https://thewholegovernment.github.io/arcade/games/afterimage/) in a single enclosed arena. Hold a finger, mouse button or **Space** to turn clockwise. Release to turn counterclockwise. Tap in short, even bursts for a straighter path. The walls reflect you. Only solid colored heads are dangerous. Trails and hollow heads are safe. Gold stars count separately from your survival time. Press **P** or **Esc** to pause.
+
+The first copy enters at five seconds. Later copies can arrive up to 0.95 seconds early on a fixed schedule to break up repeating loops. Each copy keeps its own exact delay forever. Its dashed line shows where it will go over the next quarter second when close. On contact the game highlights the responsible path and shows how long ago you drew it. Tap anywhere in the arena to retry.
+
+### Testing and tuning
+
+Open `/games/afterimage/` with one of these query strings. Lab runs leave the personal best untouched.
+
+| URL suffix | Experiment |
+| --- | --- |
+| `?lab&empty` | Practice continuous curves, turns and wall rebounds alone. |
+| `?lab&mode=B` | Alternate the turn direction on each press and coast on release. |
+| `?lab&mode=C` | Drag to steer toward a point just above your finger. |
+| `?lab&shape=circle` or `?lab&shape=box` | Compare the circle and tighter corners with the default rounded rectangle. |
+| `?lab&interval=5&variation=0` | Use exact five-second offsets. |
+| `?lab&stress=24` | Preload two minutes of movement and play without dying. |
+| `?lab&speed=136&radius=52&accel=57` | Tune forward speed, turn radius and angular acceleration. |
+| `?lab&preview=off&pickups=off` | Disable close-range trajectory previews and stars independently. |
+
+- Run `npm run lab:afterimage` for fixed inputs, perimeter following, varied turns and 1,296 repeating rhythms. Mode A also compares automated steering with 0.25 and 0.5 seconds of foresight. Pass settings with `npm run lab:afterimage -- 'mode=B&shape=circle&variation=0'`.
+- `games/afterimage/motion.js` contains the movement model and tuning. `recording.js` stores one shared 120 Hz trajectory, including the instant and headings of each reflection. `run.js` checks every active head using swept collisions. `view.js` and `ink.js` render interpolated playback. The game reuses the arcade font and FLUX effects bank.
+- `tests/afterimage-route.js` records a touch run that collects three stars and ends at 28.13 seconds. The browser tests replay it at 20 and 60 fps, verify the age of the copy, then check retries, controls and progress.
 
 ## SPIRAL
 
