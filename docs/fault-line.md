@@ -30,7 +30,7 @@ Each row follows the same building through the three inspection modes and a succ
 
 Separate partial attempts leave [58% of the house down](fault-line/5-partial.webp), [33% of the factory roof down](fault-line/6-partial.webp) and [21.3 m of apartments standing](fault-line/7-partial.webp).
 
-**Cutaway** shows rooms and movable loads. **Structure** exposes the frame. **Stress** shows forces and critical connections. **Protect** toggles the shields and dashed guides. These views share a single simulation and plan. A lock indicates a crew access restriction. A red shield means a protected group failed. A red property line and debris marker identify the first breach.
+**Cutaway** shows rooms and movable loads. **Structure** exposes the frame. **Stress** shows forces and critical connections. **Objectives** toggles the green shields, amber demolition height and red property lines. Keep significant debris between the red lines. These views share a single simulation and plan. A lock indicates a crew access restriction. A red shield means a protected group failed. A red property line and debris marker identify the first breach.
 
 ### Timing the cuts
 

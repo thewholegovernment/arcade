@@ -2085,3 +2085,52 @@ body:has(#delays:not([hidden])) #hint {
     margin-left: 3px;
   }
 }
+
+/* Keep the stage and selection controls out of the lower storeys. */
+.building #views button {
+  padding-inline: 1px;
+}
+@media (orientation: landscape) {
+  :root:has(.building) {
+    --edge: clamp(5px, 0.9vw, 14px);
+  }
+  .building #views, .building .camera, .building .system {
+    padding: 3px;
+    gap: 1px;
+  }
+  .building #dock {
+    padding-block: 5px;
+  }
+  .building #hint {
+    display: none;
+  }
+  .building .brief, .building .system {
+    padding-block: 4px;
+  }
+  .building #inspector {
+    gap: 10px;
+    padding: 4px 6px;
+  }
+  .building #views button {
+    height: clamp(35px, 10vh, 46px);
+    width: clamp(58px, 7vw, 67px);
+  }
+}
+@media (orientation: landscape) and (max-height: 600px) {
+  .building[data-view='architecture'] #inspector {
+    top: var(--top);
+    bottom: auto;
+  }
+  .building #views button {
+    font-size: 10px;
+  }
+}
+@media (orientation: landscape) and (max-width: 810px) {
+  .building[data-view='architecture'] #inspector {
+    left: var(--left);
+    transform: none;
+  }
+  .building[data-view='architecture']:has(#inspector:not([hidden])) .brief {
+    visibility: hidden;
+  }
+}

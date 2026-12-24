@@ -164,7 +164,8 @@ export function cpuScene(canvas, level) {
   }
   const quiet = matchMedia('(prefers-reduced-motion: reduce)').matches
   let ambient = 0,
-    dpr = 1
+    dpr = 1,
+    guideRight = 0
   function resize() {
     const w = canvas.clientWidth,
       h = canvas.clientHeight
@@ -180,6 +181,7 @@ export function cpuScene(canvas, level) {
       terrainKey = ''
     }
     view.resize()
+    if (building) guideRight = w > h ? document.querySelector('.camera').getBoundingClientRect().left - 6 : w - 8
   }
   resize()
   addEventListener('resize', resize)
@@ -256,34 +258,71 @@ export function cpuScene(canvas, level) {
     else atmosphere(c, ambient)
     if (state.mode === 'sim') structure(c, state, hover, scale)
     if (building) {
-      if (state.overlay) guides(c, state, scale)
+      if (state.overlay) guides(c, state, scale, dpr, guideRight)
     } else if (custom) trim(c, world.bodies, stress)
     effects.draw(c, time)
   }
   return { view, draw, effects }
 }
 
-function guides(c, state, scale) {
+function guides(c, state, scale, dpr, guideRight) {
   const level = state.world.level
   c.save()
-  function guide(x, y, u, v, failed = false) {
+  // Project into CSS pixels so strokes and type stay legible at every zoom.
+  const matrix = c.getTransform()
+  const X = x => (matrix.e + x * scale) / dpr
+  const Y = y => (matrix.f + y * matrix.d) / dpr
+  const width = c.canvas.width / dpr
+  const height = c.canvas.height / dpr
+  const small = height < 550 || width < 850
+  const amber = '#ffbf35', red = '#ff5247'
+  c.setTransform(dpr, 0, 0, dpr, 0, 0)
+  c.font = 'bold ' + (small ? 10 : 12) + 'px system-ui'
+  c.textBaseline = 'middle'
+  function guide(x, y, u, v, color, failed = false) {
     c.beginPath()
     c.moveTo(x, y)
     c.lineTo(u, v)
-    c.setLineDash([0.5, 0.28])
-    c.lineWidth = 3 / scale
-    c.strokeStyle = '#2a231866'
+    c.setLineDash(failed ? [] : [7, 5])
+    c.lineWidth = failed ? 5 : 3.5
+    c.strokeStyle = '#271a1399'
     c.stroke()
-    c.lineWidth = 1.65 / scale
-    c.strokeStyle = failed ? '#ff3520' : '#fff2ae'
+    c.lineWidth -= 1.8
+    c.strokeStyle = color
     c.stroke()
   }
+  function label(text, x, y, color, alignRight = false) {
+    const w = Math.ceil(c.measureText(text).width) + 15
+    const h = small ? 18 : 22
+    x = Math.max(4, Math.min(width - w - 4, x - (alignRight ? w : 0)))
+    c.fillStyle = '#182823ed'
+    c.beginPath()
+    c.roundRect(x, y, w, h, 4)
+    c.fill()
+    c.fillStyle = color
+    c.fillRect(x + (alignRight ? w - 3 : 0), y + 2, 3, h - 4)
+    c.fillStyle = '#fffdf0'
+    c.fillText(text, x + (alignRight ? 5 : 9), y + h / 2)
+  }
   for (const [i, rule] of level.conditions.entries()) {
-    if (rule.elevation != null)
-      guide(-level.camera.width * 0.4, rule.elevation, level.camera.width * 0.4, rule.elevation)
+    if (rule.elevation != null) {
+      const y = Y(rule.elevation)
+      const right = Math.min(guideRight, X(level.camera.width * 0.5))
+      guide(Math.max(8, X(-level.camera.width * 0.5)), y, right, y, amber)
+      const text = rule.type === 'height' ? 'Max ' + rule.elevation + ' m' :
+        rule.percent + '% below ' + rule.elevation + ' m'
+      label(text, right, y + 3, amber, true)
+    }
     if (rule.type === 'contain') {
-      for (const x of [rule.left, rule.right])
-        guide(x, 0, x, level.camera.height, state.checks[i]?.side === (x < 0 ? 'west' : 'east'))
+      for (const [edge, side] of [[rule.left, 'west'], [rule.right, 'east']]) {
+        const x = X(edge)
+        if (x < 0 || x > width) continue
+        const failed = state.checks[i]?.side === side
+        const top = Math.max(small ? 65 : 100, Y(level.camera.height))
+        if (Y(0) < top) continue
+        guide(x, Y(0), x, top, red, failed)
+        label(failed ? 'Breach' : 'Lot line', x + (side === 'west' ? -3 : 3), top, red, side === 'west')
+      }
     }
   }
   c.restore()
